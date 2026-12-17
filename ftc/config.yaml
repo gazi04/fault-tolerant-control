@@ -1,0 +1,42 @@
+# All simulation parameters live here (decision D10).
+# Units: SI (m, m^2, m^3/s, s).
+
+plant:
+  area: 0.02          # A, tank cross-section [m^2]
+  outlet_area: 5.0e-5 # a, outlet orifice area [m^2]
+  g: 9.81             # gravity [m/s^2]
+  pump_capacity: 2.8e-4  # k_p, pump flow at u = 1 [m^3/s]; healthy u at setpoint is about 0.5
+  h_max: 1.0          # tank height [m]; the level is clipped to [0, h_max]
+
+sim:
+  dt: 0.1             # fixed step for plant integration and controller sampling [s]
+  duration: 600.0     # length of one run [s]
+  setpoint: 0.4       # level setpoint [m]
+  noise_std: 0.002    # Gaussian measurement noise on the level [m]
+  seed: 42            # base random seed
+
+controller:
+  u_min: 0.0          # pump command limits (saturation)
+  u_max: 1.0
+  lambda: 30.0        # desired closed-loop time constant for lambda (IMC) tuning [s]
+  ti_rule: simc        # "imc" (Ti = tau) or "simc" (Ti = min(tau, 4*lambda)); see tuning.py
+  tracking_time_factor: 0.5  # anti-windup tracking time Tt = factor * Ti
+
+# Operating points the backup PIDs are tuned for (decision D12: one backup per fault type,
+# tuned at the middle of that fault's magnitude range).
+backup:
+  F1_valve_coefficient: 0.55   # c_v of a clogged outlet valve
+  F2_pump_factor: 0.65         # remaining fraction of pump capacity
+
+metrics:
+  band_fraction: 0.05  # out of spec = |h - setpoint| > 5% of setpoint (decision D10)
+
+detector:
+  window_s: 10.0       # sliding window length for features [s]
+  debounce_samples: 20 # N consecutive fault flags before switching
+
+feasibility:
+  fault_time: 200.0    # [s]
+  ramp_duration: 120.0 # duration of a gradual fault ramp [s]
+  F1_magnitudes: [0.7, 0.55, 0.4]   # c_v after the fault (1.0 = healthy)
+  F2_magnitudes: [0.8, 0.65, 0.5]   # pump capacity factor after the fault (1.0 = healthy)
