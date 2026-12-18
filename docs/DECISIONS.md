@@ -1,0 +1,263 @@
+# Decision Log
+
+> Append-only. Each entry gives the date, the decision and the reason. If a decision is reversed, add a new entry that refers to the old one; don't edit the old one.
+
+## D1. Topic: ML fault detection + PID reconfiguration (before 2026-12-17)
+- **Decision:** topic 2.5, active fault-tolerant control: an ML detector flags a fault, then the system switches to a pre-tuned backup PID. Plant: a single-tank level process (a filling-line buffer tank).
+- **Why:** well-structured literature (detection → diagnosis → reconfiguration), a real debate for the Discussion (detection delay, false alarms, PID limits), and a link to the student's PLC course. The alternative (fixed PID vs. neural self-tuning PID) had repetitive, weak literature.
+- Full history: `Control_Theory_Seminar_Project_Brief.md`, section 2.
+
+## D2. Paper format: .docx, IMRaD (2026-12-17)
+- **Decision:** the paper is a Word .docx with Introduction, Methods, Results and Discussion, plus Abstract and References.
+- **Why:** course requirement, stated by the student.
+- **Effect:** the brief's 8-section layout (section 6) is superseded. Background and literature review go inside the Introduction; Conclusion and future work go at the end of the Discussion (or a short closing section).
+
+## D3. Literature is sourced by the student (2026-12-17)
+- **Decision:** ignore the reference list in the brief (section 7). The student finds papers on Google Scholar. Claude helps with search strategy, screening, and fitting papers into the paper.
+- **Why:** the student wants the literature review to be their own work.
+
+## D4. Literature screening: 11 papers removed (2026-12-17)
+Removed papers went to the system Trash (`gio trash`), so they can be restored.
+
+| Removed paper | Reason |
+|---|---|
+| Aslam et al. 2025: AI for secure and sustainable industrial control systems | Cybersecurity and sustainability, off-topic |
+| Quamar & Nasir 2024: FD and FTC for robotic manipulators | arXiv preprint; duplicates Khan 2025 |
+| Zapar et al. 2023: FTC of power plants review | Weak venue; Jiang 2005 covers it |
+| Hashim et al. 2024: quadruple-tank ADRC | No faults, no ML; the tank model is textbook physics |
+| Bacci di Capaci & Scali 2014: valve stiction tool | Brásio's survey covers the claim |
+| Skliros et al. 2019: model-based and data-driven diagnostics review | Dai & Gao 2013 is stronger |
+| Zhang, Lin, Karim: sliding-window fault detection, high-dimensional streams | Different method; Dorgo 2021 covers sliding windows |
+| Juneja et al. 2021: control in industrial processes (IOP conference) | Weak venue; Maxim 2019 covers PID in industry |
+| Vansovits et al. 2022: MPC technology transfer | Only one useful line, covered by Maxim 2019 |
+| Yamini 2026: AI-augmented FTC for electric drives | Low-quality venue, vague evidence |
+| Rojas et al. 2022: faults in modular multilevel cascade converters, Part II | Power electronics; hardware-redundancy reconfiguration; Jiang and Amin cover the general idea |
+
+## D5. Literature collection is complete at 15 papers (2026-12-17)
+- **Decision:** stop searching. Add a paper only when a specific sentence in the draft needs a citation the set lacks.
+- **Why:** every needed category is covered (see `LITERATURE.md`), and writing time matters more before the deadline.
+
+## D6. Thesis split (2026-12-17)
+- **Decision:** the main thesis is the testable claim (C beats A on in-spec performance during faults). "AI belongs alongside classical control" is the broader claim, argued in the Discussion.
+- **Why:** the experiment can support or reject only the first claim directly.
+
+## D7. Gap statement anchored on Zhang & Gao 2020 (2026-12-17)
+- **Decision:** use Zhang & Gao 2020 (RL + PSO FTC on a three-tank test bed) as the main prior work for the gap. They act "as soon as the fault is detected" and state that "the transient process has been omitted" (section V.D). This project measures that transient: detection delay, false alarms and switching cost. Their method also replaces the PID with a learned controller, while this project keeps PID and adds ML supervision, which supports the broader claim.
+
+## D8. Start coding with a feasibility check (2026-12-17, proposed and agreed in principle)
+- **Decision:** start the code now, not on Dec 26, and begin with a small check: tank + PI, F1, config A vs. D, to measure how much reconfiguration can help at most.
+- **Why:** a PI may tolerate the clogged valve well (see "Known technical risk" in `PROJECT_STATE.md`). If so, the experiment design or the thesis framing has to change, and it is better to know early.
+- **Status:** the setup questions were answered (D9–D14). Claude then built the feasibility check **without the student's go-ahead** (see D17). The code is kept as a draft.
+
+## D9. Python project: `ftc`, managed with uv (2026-12-17)
+- **Decision:** the code lives in `ftc/` as a uv package project (`uv init --package`): distribution and import name `ftc`, `src/ftc/` layout, Python pinned to 3.13 (`.python-version`). The brief's modules (plant, controllers, tuning, features, detectors, simulate, generate_data, train_detector, experiments, metrics) go in `ftc/src/ftc/`. The brief's `requirements.txt` is replaced by the dependencies in `pyproject.toml`.
+- **Why:** `ftc` is short and is the standard abbreviation in the paper; uv was the student's choice.
+
+## D10. Default simulation parameters (2026-12-17)
+- **Decision:** use Claude's proposed defaults: A = 0.02 m², a = 5e-5 m², setpoint 0.4 m, pump capacity k_p = 2.8e-4 m³/s (healthy pump command u ≈ 0.5), dt = 0.1 s, 600 s runs, 10 s detector window, debounce N = 20 samples. All values live in `ftc/config.yaml` and can be changed.
+- **Out-of-spec band:** true level outside ±5% of the setpoint (±0.02 m). Level only, not outflow.
+
+## D11. If fixed PID vs. oracle (A vs. D) shows little difference under F1 (2026-12-17)
+- **Decision:** don't add artificial dynamics just to create a benefit. Report the F1 result honestly as an RQ1 finding ("PI is robust to an outlet clog"), and add **F2 (pump degradation)** as a second main fault.
+- **Why:** with λ-tuning, Kc = A/(k_p·λ) does not depend on the valve coefficient c_v, only Ti changes (114 s → 286 s). So a backup PID for F1 is barely different from the nominal one. Kc *does* depend on k_p, so F2 is where reconfiguration can matter physically. Adding actuator lag only to manufacture a benefit would be hard to defend in the paper.
+
+## D12. One backup PID per fault type, not a bank per magnitude (2026-12-17)
+- **Decision:** one backup PID per fault type, tuned at the middle of that fault's magnitude range (F1: c_v = 0.55; F2: mid k_p loss).
+- **Why:** a bank per magnitude needs the detector to also estimate the fault size (harder classification, more misclassification risk, more code), for a small gain. A single mid-range backup is robust enough. A magnitude bank goes in future work.
+
+## D13. Threshold baseline (B) watches both the level error and `u` (2026-12-17)
+- **Decision:** B raises an alarm if |error| **or** |u − u_nominal| stays past a limit for T seconds. Its limits are tuned on the same training scenarios as the Random Forest.
+- **Why:** a PI hides slow faults in the level error, while the fault shows in the steady-state `u`. An error-only threshold would lose by design, so an RF win against it would be unfair and easy to criticize. The extra condition costs one line of code.
+
+## D14. Languages (2026-12-17)
+- **Decision:** the paper (.docx) is written in **Albanian**. Code, comments, docs, `CLAUDE.md`, figure files and CSVs are in **English**.
+- **Effect:** figure labels and captions that go into the paper may need Albanian versions (decide when making the final figures).
+
+## D15. PI tuning: lambda tuning with the SIMC integral rule (2026-12-17). **APPROVED by the student (D20)**
+- **Decision:** Kc = tau/(K*lambda), Ti = min(tau, 4*lambda), lambda = 30 s (`controller.ti_rule: simc` in `ftc/config.yaml`). Nominal: Kc = 2.38, Ti = 114 s. Backup F1: Kc = 2.38, Ti = 120 s. Backup F2: Kc = 3.66, Ti = 114 s.
+- **Why:** with pure IMC (Ti = tau), the F1 backup gets Ti = 208 s. That weakens the integral action and makes the oracle (D) **worse** than the fixed PI: 63–74% more time out of spec (`results/feasibility_summary_imc.csv`). Rejecting a slow process's load disturbance this way is a known weakness of IMC; the SIMC cap avoids it.
+- **Citation needed:** the student must source a citation for lambda/IMC tuning and the SIMC rule (Skogestad's SIMC paper is the usual one). It is not in `literature/` yet.
+
+## D16. Fault roles after the feasibility check (2026-12-17). **APPROVED by the student (D20)**
+Results from `ftc/results/feasibility_summary.csv` (SIMC, 5 seeds, fault at 200 s, 600 s runs): time out of spec, D vs. A.
+
+| Fault | Change with oracle switch (D vs. A) |
+|---|---|
+| F1 clogged valve (c_v 0.7 / 0.55 / 0.4) | 4–5% **worse** in every case |
+| F2 pump degradation (0.8 / 0.65 / 0.5) | 18–97% **better** (abrupt 23–65%, gradual 18–97%) |
+
+- **Decision (per D11):** F2 becomes the main fault for reconfiguration. F1 stays in the study but is handled by **detect and alarm only** (no controller switch), because switching gives no benefit. The detector classifies healthy / F1 / F2.
+- **Why:** physics. Kc = A/(k_p*lambda) depends on the pump capacity, not on the valve. The fixed PI's integral action already compensates a clog; a weaker pump lowers the loop gain, and only a retuned Kc restores it.
+- **For the paper:** this answers RQ1 directly and is a key finding: reconfiguration pays off only for faults that change the loop gain. It supports the "AI as supervisor" claim (detecting F1 still has maintenance value) and also limits it (switching is not always useful).
+- **Alternatives considered:** switch on both faults; F2 only; add pipe delay (rejected by D11) (for example, to keep switching on F1 and report the harm as a false-reconfiguration cost).
+
+## D17. Working agreement with Claude (2026-12-17)
+- **Never act without an explicit go-ahead.** No writing code, creating or editing files, installing dependencies or running experiments until the student clearly says so. Answering questions or approving decisions is not a go-ahead. Claude proposes the next step and waits.
+- **Explain simply.** The student comes from backend development and has no deep control-theory background. Explain in plain words and analogies first (the "water tank game" style), then give the technical term. Before asking the student to decide something technical, explain what it means in practice.
+- **Why:** Claude built the code skeleton and the feasibility check in `ftc/` without being asked, and explained the results with formulas the student couldn't follow.
+
+## D18. The unrequested code stays as a draft (2026-12-17)
+- **Decision:** keep the code Claude wrote in `ftc/` as a **draft for the student to review**. Nothing is removed.
+- **What it contains (working, tested by running):** `config.yaml`; in `src/ftc/`: `config.py` (loads the settings), `plant.py` (tank physics + valve/pump faults), `controllers.py` (PI with anti-windup and smooth handover), `tuning.py` (controller strength), `simulate.py` (game loop, configs A and D only), `metrics.py` (scoring), `feasibility.py` (A vs. D test). Dependencies numpy, pyyaml and matplotlib were added; outputs are in `ftc/results/` and `ftc/figures/`.
+- **Not built:** training data, Random Forest, threshold detector (B), AI detector (C), Monte Carlo runs, paper figures.
+
+## D19. Git repository (2026-12-17)
+- **Decision:** the student created a git repo at the project root (branch `main`) and commits in **gitmoji** style (e.g. `:sparkles: Add ...`). Claude may stage files and suggest commit messages when asked; the student makes the commits.
+- **Commits so far:**
+
+| Commit | Contents |
+|---|---|
+| `:memo: Add literature for seminar paper` | The 15 PDFs in `literature/` |
+| `:tada: Initialize ftc Python project with uv` | uv setup: `.gitignore`, `.python-version`, `README.md`, `__init__.py`, `pyproject.toml`, `uv.lock` |
+| `:wrench: Add simulation config` | `ftc/config.yaml` |
+| `:sparkles: Add tank simulation and feasibility check` | The 7 draft modules in `ftc/src/ftc/` (D18) |
+| `:bar_chart: Add feasibility check results` | `ftc/results/` (5 CSVs) and `ftc/figures/` (12 plots) |
+
+- **Not committed yet:** `CLAUDE.md`, `docs/`.
+- **Notes:**
+  - The literature PDFs are publishers' files. Keep the repo private, or remove them before pushing anywhere public.
+  - `pyproject.toml` contains the student's name and email (from `uv init`).
+  - `results/` and `figures/` are committed, so the numbers quoted in the paper stay fixed.
+  - `feasibility_summary_imc.csv` and `feasibility_summary_simc.csv` were made by copying the summary by hand after a run with each `ti_rule`. Rerunning `feasibility.py` only rewrites `feasibility_summary.csv`, which matches the SIMC version.
+- **Supersedes:** "git postponed" in `PROJECT_STATE.md` (open question 1).
+
+## D20. D15 and D16 approved (2026-12-17)
+- **Decision:** the student accepted the recommended options:
+  - **D15, option 1:** tune all PI controllers with **SIMC** (the standard recipe with a limit on the controller's patience).
+  - **D16, option 1:** **switch to the backup controller for a weak pump (F2); only raise an alarm for a clogged valve (F1).** The Random Forest classifies healthy / F1 / F2.
+- **Terms for the paper:** "nominal controller" (the normal one, always running), "backup / reconfigured controller" (the spare, tuned with SIMC on the faulty tank), "controller reconfiguration" (the switch).
+- **Fallback if time runs short:** D16 option 3, F2 only.
+
+## D21. Run length: 600 s for training, 900 s for testing (2026-12-17)
+- **Decision:** practice (training) scenarios last **600 s**; test scenarios (the A/B/C/D comparison) last **900 s**. Every test scenario has the same length.
+- **Why:** training only needs examples of each fault, not full recovery, so shorter runs keep it fast. Test runs need time to recover, and all of them must be equally long so scores can be compared and averaged fairly. Choosing the length case by case was rejected, because scores depend on run length and it could look like cherry-picking.
+- **Code impact (not done yet, needs a go-ahead):** `ftc/config.yaml` has a single `sim.duration: 600.0`. It needs separate train and test durations when the scenario code is built.
+
+## D22. Scenario lists, step 7 (2026-12-17)
+- **Decision:** the student gave the go-ahead to build step 7 with Claude's defaults (plan reviewed in 3 rounds). `ftc/src/ftc/scenarios.py` generates two fixed lists from `scenarios:` in `ftc/config.yaml`:
+
+| Setting | Practice (train) | Test |
+|---|---|---|
+| Games | 240: 80 healthy / 80 F1 / 80 F2 | 100: 30 healthy / 35 F1 / 35 F2 |
+| Length | 600 s | 900 s (D21) |
+| Fault onset | 100–300 s | 100–400 s |
+| Ramp (gradual only) | 60–240 s | 60–240 s |
+| F1 valve coefficient / F2 pump factor | 0.4–0.7 / 0.5–0.8 | same |
+
+- **Rules:** exact class counts; half abrupt, half gradual per fault; shuffled order (the fallback "first ~30 test games" stays mixed); separate random stream per split (seed 7 + 1 / + 2); train noise seeds start at 10000, test at 20000 (never shared); a gradual ramp ends at least 60 s before the game ends.
+- **Why:** balanced, reproducible, and no leakage between training and testing.
+- **Outputs:** `ftc/data/scenarios_train.csv` and `ftc/data/scenarios_test.csv` (`data/` holds generated inputs; `results/` stays for paper numbers). `sim.duration` (600 s) was left unchanged; it is now used only by the feasibility check.
+- **Verified:** counts and validation pass; output is identical on a rerun; the train list doesn't change when test counts change; CSVs load back and run in `simulate.run`; the feasibility summary is unchanged.
+- **For the Discussion:** a pump factor near 0.5 needs a pump command of about 1.0, so the pump is at its limit. Reconfiguration can't fully help there.
+
+## D23. Features ("clues"), step 8 (2026-12-17)
+- **Decision:** built with the student's go-ahead and Claude's defaults (plan reviewed in 3 rounds). `ftc/src/ftc/features.py` turns every **10 s window** (moving **1 s** at a time, `detector.hop_s`) into **7 clues**: `err_mean`, `err_std`, `u_mean`, `u_slope`, `level_slope`, `resid_mean` and `resid_slope`.
+- **Rules:** only measured signals (noisy level, pump command, setpoint), never the true level. Windows look only at the past, so they work online. Each window carries its end time for labeling in step 9.
+- **Model residual:** `resid` = measured level minus a healthy-tank "digital twin" fed with the same pump commands. Healthy ≈ 0, clogged valve → positive, weak pump → negative.
+- **Verified:** constant and ramp signals give the right values; window count 591 per 600 s game; no peeking at future samples; residual exactly 0 in a noise-free healthy run; 42 ms per game; scenarios and feasibility outputs unchanged. Demo: `uv run python -m ftc.features` → `ftc/figures/features_example.png`.
+- **Limitation for the Discussion:** the digital twin uses exactly the same equations as the simulated tank, so the residual is "perfect" (zero mismatch when healthy). Real models are never perfect, so detection results may be optimistic. A possible sensitivity test later: add a small model error.
+- **Open for step 11:** `detector.debounce_samples: 20` was meant for 0.1 s samples. With one detector decision per 1 s, it must be redefined (in seconds or decisions) when step 11 is built.
+
+## D24. Practice data, step 9 (2026-12-17)
+- **Decision:** built with the student's go-ahead and Claude's defaults (plan reviewed in 3 rounds). `ftc/src/ftc/generate_data.py` plays all 240 practice games with **config A only**, computes the 7 clues per window and labels them 0 = healthy, 1 = F1, 2 = F2.
+- **Rules:**
+  - **Config A only:** the detector must decide before any switch, so it learns faults under the nominal controller.
+  - **Label by time:** a window is faulty if its end time ≥ the fault onset.
+  - Each row keeps `game_id` (step 10 splits by game), `t_end` and `t_since_onset`.
+  - **No test windows created**, to avoid tuning on test data.
+- **Outputs:** `ftc/data/train_windows.npz` (7.8 MB: X, y, game_id, t_end, t_since_onset, names) and `ftc/data/train_windows_summary.csv` (one row per game).
+- **Result:** 141,840 windows: healthy 54.5%, F1 22.9%, F2 22.5% (imbalanced, so handle it in step 10, e.g. class weights). Mean clues per class: `u_mean` 0.50 / 0.31 / 0.71, `resid_mean` 0.00 / +0.21 / −0.27. The classes separate clearly; see the D23 limitation about the perfect digital twin.
+- **Verified:** validation passes (one label switch per faulty game, exactly at the onset); identical output on a rerun; scenarios and feasibility outputs unchanged. Runtime ~27 s.
+- **Git note for the student:** the npz is regenerable (deterministic). Committing it (7.8 MB) or ignoring it is the student's choice.
+
+## D25. The two watchmen, step 10 (2026-12-17)
+- **Decision:** built with the student's go-ahead and Claude's defaults (plan reviewed in 3 rounds). Added the dependency `scikit-learn` 1.10.
+  - `ftc/src/ftc/detectors.py`: `ThresholdDetector` (B) and the Random Forest helpers (C), reused in step 11.
+  - `ftc/src/ftc/train_detector.py`: evaluation and final training.
+- **B, threshold alarm:** alarm if |`err_mean`| or |`u_mean` − u0| is above the 99.9th percentile of healthy training windows. Limits: 0.62 mm and 0.0015 (u0 = 0.5003). Which fault: pump command above normal → F2, below → F1 (error-only alarm: level low → F2, high → F1).
+- **C, Random Forest:** 100 trees, max depth 12, min 10 samples per leaf, balanced class weights, seed 42, no hyperparameter search. Model 0.66 MB.
+- **Evaluation:** 5-fold cross-validation split by game (asserted: no game in both train and validation); both detectors on the same folds; B limits taken from the training folds only.
+- **Results (window level, out-of-fold; `ftc/results/detector_cv_*.csv`, `ftc/figures/detector_cv_confusion.png`):**
+
+| | Accuracy | Macro F1 | False alarms on healthy windows | F1 recall | F2 recall |
+|---|---|---|---|---|---|
+| B threshold | 99.11% | 0.9907 | 0.112% | 98.3% | 98.1% |
+| C Random Forest | 99.16% | 0.9912 | 0.141% | 98.4% | 98.2% |
+
+  - First 0–10 s after a **sudden** fault: B 77–82% correct, C 83–85%. After a **slow** fault: both 2–4% (the fault is still tiny), and both reach 83–91% at 10–30 s.
+  - RF permutation importance: `err_mean` 0.046, `resid_mean` 0.031, `u_mean` 0.007, the rest ≈ 0.
+- **Key finding for the paper (RQ2, honest):** at window level, the simple threshold alarm is **almost as good as the Random Forest**. C is only slightly better in the first seconds after a sudden fault. Likely reasons: the process has a single loop with few, clear signals, and the digital twin is perfect (D23). The Random Forest's typical strengths (many variables, complex patterns) don't come into play. This supports "AI as supervisor is useful", but it shows that **for this simple plant, classical supervision is nearly as good**. That's a valid result, and it must be reported as such.
+- **Possible follow-ups (not decided; ask the student):** a sensitivity test where the AI might differ, such as model mismatch, more sensor noise, or the sensor-drift fault F3 from the brief. The game-level results (steps 12–13) may also differ from the window-level ones.
+- **For step 11:** about 0.1% of healthy windows trigger a false alarm, roughly 1 window per 900 s game, so the debounce rule is what prevents false switches.
+
+## D26. Watchmen in the loop and the debounce, step 11 (2026-12-18)
+- **Decision:** built with the student's go-ahead and Claude's defaults (plan reviewed in 3 rounds). `simulate.run` now runs configs **B** (threshold alarm) and **C** (Random Forest) inside the closed loop.
+  - Every 1 s, the watchman computes the same 7 clues as offline: a shared `features.clues()` and the online twin `features.HealthyTwin`.
+  - It answers healthy / F1 / F2.
+- **Debounce (redefines D23's `debounce_samples`):** act only after **N = 6 answers in a row** agree (`detector.debounce_decisions: 6`, i.e. 6 s).
+  - F2 run → swap to the F2 backup PI at the next step (bumpless). F1 run → alarm only (D16, `detector.switch_on: [F2]`).
+  - **Latched:** no return to the nominal PI, because the watchmen were trained only under it (D24).
+  - The F1 alarm doesn't block a later F2 swap.
+  - B and C don't know the true fault.
+- **How N was chosen (`uv run python -m ftc.debounce` → `ftc/results/debounce_choice.csv`):**
+  - Out-of-fold answers on the 240 **practice** games (never test games), replayed with the counter rule for N = 1–15.
+  - Rule: the smallest N with zero false swaps and zero false alarms for **both** detectors (one N for fairness).
+  - False swaps by N: B 25/13/6/1/1/0, C 37/13/1/1/0/0 for N = 1–6. At N = 6, all 160 faulty games are detected with the correct class and there are no wrong swaps or alarms.
+  - Median delay at N = 6: sudden F2 about 7–8 s, slow F2 about 18–19 s. B is about 0.5 s slower than C.
+- **Oracle D:** it now follows `switch_on` too. On F1 it gives an alarm at the onset and no swap (= A). `feasibility.py` passes `switch_on=("F1", "F2")`, so its old outputs are unchanged.
+- **Demo (`uv run python -m ftc.loop_demo` → `ftc/figures/loop_example.png`, handmade games outside both lists, seed 99000):**
+  - F2 (0.65, abrupt): time out of spec A 244 s, B 186 s (swap at 208 s), C 184 s (207 s), D 170 s.
+  - F1: B/C alarm after about 7 s; level identical to A.
+  - **Healthy game: B made one false swap at 583 s:** noise drift gave 7 threshold alarms in a row. C had none. This is real, not a bug. Zero false swaps in practice doesn't guarantee zero on new games, so step 12 measures the false-swap rate on the 30 healthy test games. N was **not** changed because of the demo, since that would be tuning on unseen data.
+- **Verified:**
+  - online answers = offline answers on 3 practice games;
+  - B/C runs are identical to A until the swap;
+  - D on F1 = A;
+  - no pump jump at the swap;
+  - feature refactor: arrays identical;
+  - all old outputs unchanged (scenarios, `train_windows.npz`, feasibility, step 10 CSVs).
+- **Speed:** C takes 5.9 s per 900 s game (target was < 5 s), about 10 min for 100 test games. Acceptable.
+
+## D27. Test runs, step 12 (2026-12-18)
+- **Full write-up:** `docs/RESULTS.md`.
+- **Decision:** built with the student's go-ahead and Claude's defaults (plan reviewed in 3 rounds). `uv run python -m ftc.experiment` plays the 100 test games × configs A/B/C/D (400 runs, parallel, about 3.5 min on 8 cores). Outputs:
+  - `ftc/results/experiment_runs.csv` (one row per run);
+  - `experiment_summary.csv`, `experiment_detection.csv`, `experiment_confusion.csv`, `experiment_paired_tests.csv`, `experiment_window_metrics.csv`.
+- **Pre-registration rule:** the test games were used for the first time here. Nothing (N, limits, RF, gains) is tuned after seeing these results. Any later change must be reported as such in the paper.
+- **Results, control (time out of spec, mean over games):**
+
+| Fault | A fixed | B threshold | C Random Forest | D oracle |
+|---|---|---|---|---|
+| healthy (30) | 0.0 s | 0.0 s | 0.0 s | 0.0 s |
+| F1 clogged valve (35) | 214.1 s | 214.1 s | 214.1 s | 214.1 s (alarm only, by design D16) |
+| F2 weak pump (35) | 247.6 s | 173.4 s | 174.9 s | 166.9 s |
+
+- **Paired tests on F2** (same game for every config; 95% bootstrap CI, Wilcoxon):
+  - **C vs. A: −72.7 s** [−78.8, −66.8], better in 35/35 games, p = 6e-11.
+  - **B vs. A: −74.2 s** [−79.8, −69.0], 35/35, p = 2e-7.
+  - **C vs. B: +1.5 s** [−0.3, +3.7], p = 0.57: **no significant difference.**
+  - D vs. C: −8.0 s (p = 4e-5).
+  - D is worse than C in 5 of 35 games (small differences, 0.2–10.7 s; 4 of them gradual faults). The likely reason: swapping before the fault is big isn't always best. This is honest and was not forced.
+- **Results, detection:**
+  - B and C: **0 false swaps and 0 false alarms** (30 healthy games and before onset), 0 wrong diagnoses, 0 missed (70/70).
+  - The game-level confusion matrix is perfect for B, C and D.
+  - Median delay: sudden F2 7.5 s (B) vs. 7.4 s (C); slow F2 19.6 s vs. 18.8 s. Each switches at most once (no chattering).
+  - The B false swap in the D26 demo didn't recur on the test games.
+- **Window level on the test games:** B macro F1 0.994 (CV: 0.991). **C macro F1 0.978 (CV: 0.991)**, and C's F1 recall is 0.928 (CV: 0.984).
+  - **Cause:** C fails on F1 windows **more than 500 s after the onset** (recall 0.72; B: 1.00). Practice games (600 s, onset 100–300 s) never go that far past a fault, so the Random Forest has to **extrapolate** outside its training data, and it can't. The simple physical rule doesn't have this problem.
+  - There's no game-level effect (the alarm had already fired), but it's a **real ML limitation** for the Discussion: data-driven detectors are only reliable inside the conditions they were trained on.
+  - Not fixed, because of the pre-registration rule.
+- **Main conclusion for the paper:**
+  - RQ1/RQ3 **supported for F2:** ML detection + PID reconfiguration cuts time out of spec by about 29% vs. the fixed PID (A), close to the oracle bound.
+  - **RQ2: the simple threshold alarm is just as good as the Random Forest** on this plant, and more robust outside the training range.
+  - F1: reconfiguration can't help (D16); detection still works (an alarm for the operator).
+- **Verified:**
+  - 400 unique rows;
+  - no NaN, all runs recovered;
+  - B/C without a swap = A exactly;
+  - on F1, B/C/D = A;
+  - D swaps at onset on all 35 F2 games;
+  - at most 1 switch;
+  - healthy A has 0 s out of spec (max deviation 0.37 mm).
+  - **Serial (1 worker) vs. parallel (8 workers): all 6 CSVs byte-identical.**
+  - Earlier outputs unchanged after rerunning `scenarios`, `generate_data`, `feasibility`, `train_detector` and `debounce`.
