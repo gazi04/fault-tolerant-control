@@ -80,7 +80,7 @@ def main() -> None:
                 fault = Fault(kind, fz["fault_time"], mag, shape, fz["ramp_duration"])
                 for s in range(args.seeds):
                     seed = base_seed + s
-                    res = {cid: run(cfg, fault, cid, seed) for cid in ("A", "D")}
+                    res = {cid: run(cfg, fault, cid, seed, switch_on=("F1", "F2")) for cid in ("A", "D")}
                     for cid, r in res.items():
                         rows.append(dict(fault=kind, shape=shape, magnitude=mag, config=cid,
                                          seed=seed, **control_metrics(r, band_frac)))
