@@ -1,0 +1,4 @@
+config,false_swaps_healthy_games,false_alarms_healthy_games,healthy_games,false_swaps_before_onset,false_alarms_before_onset,wrong_swaps,wrong_alarms,missed,faulty_games,max_switches,F1_abrupt_delay_median_s,F1_abrupt_delay_max_s,F1_gradual_delay_median_s,F1_gradual_delay_max_s,F2_abrupt_delay_median_s,F2_abrupt_delay_max_s,F2_gradual_delay_median_s,F2_gradual_delay_max_s
+B,0,0,30,0,0,0,0,0,70,1,7.5,8.9,17.9,22.4,7.5,8.6,19.6,27.3
+C,0,0,30,0,0,0,0,0,70,1,7.1,7.9,16.9,21.4,7.4,7.8,18.8,26.3
+D,0,0,30,0,0,0,0,0,70,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

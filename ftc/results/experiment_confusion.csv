@@ -1,0 +1,10 @@
+config,true,diag_none,diag_F1,diag_F2
+B,healthy,30,0,0
+B,F1,0,35,0
+B,F2,0,0,35
+C,healthy,30,0,0
+C,F1,0,35,0
+C,F2,0,0,35
+D,healthy,30,0,0
+D,F1,0,35,0
+D,F2,0,0,35

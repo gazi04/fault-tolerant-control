@@ -1,0 +1,9 @@
+detector,cls,precision,recall,f1,windows,accuracy,false_alarm_rate_healthy
+B_threshold,healthy,0.9881,0.999,0.9935,43967,,
+B_threshold,F1,0.9991,0.989,0.994,22545,,
+B_threshold,F2,0.999,0.9875,0.9932,22588,,
+B_threshold,ALL,,,0.9936,89100,0.9936,0.00096
+C_random_forest,healthy,0.9589,0.9986,0.9783,43967,,
+C_random_forest,F1,0.9988,0.9279,0.9621,22545,,
+C_random_forest,F2,0.9983,0.9886,0.9934,22588,,
+C_random_forest,ALL,,,0.9779,89100,0.9782,0.00143
