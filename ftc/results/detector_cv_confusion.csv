@@ -1,0 +1,7 @@
+detector,true,pred_healthy,pred_F1,pred_F2
+B_threshold,healthy,77282,37,50
+B_threshold,F1,550,31983,0
+B_threshold,F2,622,0,31316
+C_random_forest,healthy,77260,50,59
+C_random_forest,F1,511,32022,0
+C_random_forest,F2,573,0,31365
