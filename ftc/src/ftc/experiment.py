@@ -246,7 +246,7 @@ def main() -> None:
         if r["metric"] == "time_out_of_spec_s":
             print(f"  {r['fault']:8s} {r['compare']}: {r['mean_diff']:+8.2f} s  CI [{r['ci95_low']:+.2f}, "
                   f"{r['ci95_high']:+.2f}]  p={r['wilcoxon_p']}  better/tie/worse {r['x_better']}/{r['ties']}/{r['x_worse']}")
-    print(f"\nsaved results/experiment_*.csv")
+    print("\nsaved results/experiment_*.csv")
 
 
 if __name__ == "__main__":
