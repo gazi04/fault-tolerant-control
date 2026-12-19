@@ -13,7 +13,6 @@ Outputs:
     models/rf_detector.joblib, models/threshold_detector.json
     results/detector_cv_metrics.csv, detector_cv_confusion.csv,
             detector_cv_recall_by_time.csv, rf_feature_importance.csv
-    figures/detector_cv_confusion.png, figures/rf_feature_importance.png
 
 Run: uv run python -m ftc.train_detector
 """
@@ -21,17 +20,13 @@ Run: uv run python -m ftc.train_detector
 import argparse
 import csv
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.inspection import permutation_importance
 from sklearn.metrics import confusion_matrix, precision_recall_fscore_support
 from sklearn.model_selection import GroupKFold
 
-from ftc.config import FIGURES_DIR, MODELS_DIR, RESULTS_DIR, load_config
-from ftc.detectors import ThresholdDetector, load_rf, make_rf, save_rf
+from ftc.config import MODELS_DIR, RESULTS_DIR, load_config
+from ftc.detectors import ThresholdDetector, make_rf, save_rf
 from ftc.generate_data import NPZ_PATH
 from ftc.scenarios import load_scenarios
 from ftc.tuning import tuned_gains
@@ -102,37 +97,6 @@ def write_csv(rows, path):
         w.writerows(rows)
 
 
-def plot_confusions(cms, class_names, path):
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.2))
-    for ax, (d, cm) in zip(axes, cms.items()):
-        share = cm / cm.sum(axis=1, keepdims=True)
-        ax.imshow(share, cmap="Blues", vmin=0, vmax=1)
-        for i in range(len(class_names)):
-            for j in range(len(class_names)):
-                ax.text(j, i, f"{share[i, j]:.1%}\n({cm[i, j]})", ha="center", va="center",
-                        color="white" if share[i, j] > 0.5 else "black", fontsize=9)
-        ax.set_xticks(range(len(class_names)), class_names)
-        ax.set_yticks(range(len(class_names)), class_names)
-        ax.set_xlabel("predicted")
-        ax.set_ylabel("true")
-        ax.set_title(d.replace("_", " "))
-    fig.suptitle("Window-level confusion matrices (5-fold CV, split by game)")
-    fig.tight_layout()
-    fig.savefig(path, dpi=150)
-    plt.close(fig)
-
-
-def plot_importance(names, imp, path):
-    order = np.argsort(imp)
-    fig, ax = plt.subplots(figsize=(7, 4))
-    ax.barh(np.array(names)[order], imp[order])
-    ax.set_xlabel("drop in macro F1 when the clue is shuffled")
-    ax.set_title("Random Forest permutation importance (out-of-fold)")
-    fig.tight_layout()
-    fig.savefig(path, dpi=150)
-    plt.close(fig)
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description="Train and evaluate the threshold and Random Forest detectors.")
     parser.parse_args()
@@ -147,7 +111,6 @@ def main() -> None:
     oof, imp = cross_validate(cfg, X, y, groups, u0)
 
     RESULTS_DIR.mkdir(exist_ok=True)
-    FIGURES_DIR.mkdir(exist_ok=True)
     mrows = metrics_rows(y, oof, class_names)
     write_csv(mrows, RESULTS_DIR / "detector_cv_metrics.csv")
     cms = {det: confusion_matrix(y, p, labels=range(len(class_names))) for det, p in oof.items()}
@@ -158,8 +121,6 @@ def main() -> None:
     write_csv(rrows, RESULTS_DIR / "detector_cv_recall_by_time.csv")
     write_csv([dict(clue=n, importance=round(float(v), 5)) for n, v in sorted(zip(names, imp), key=lambda x: -x[1])],
               RESULTS_DIR / "rf_feature_importance.csv")
-    plot_confusions(cms, class_names, FIGURES_DIR / "detector_cv_confusion.png")
-    plot_importance(names, imp, FIGURES_DIR / "rf_feature_importance.png")
 
     # Final models on all practice data.
     thr = ThresholdDetector(u0=u0).fit(X, y, cfg["detector"]["threshold"]["quantile"])

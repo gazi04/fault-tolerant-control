@@ -18,22 +18,14 @@ The 7 clues per window:
                  negative for F2
     resid_slope  is that gap growing? [m/s]  (early warning)
 
-Run the demo: uv run python -m ftc.features
 """
 
-import argparse
 import copy
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view
 
-from ftc.config import FIGURES_DIR, load_config
 from ftc.plant import TankParams, step
-from ftc.scenarios import load_scenarios
 from ftc.simulate import SimResult, run
 
 FEATURE_NAMES = (
@@ -133,47 +125,3 @@ def run_scenario(scn, cfg: dict, config_id: str = "A") -> SimResult:
     c = copy.deepcopy(cfg)
     c["sim"]["duration"] = scn.duration_s
     return run(c, scn.to_fault(), config_id, scn.noise_seed)
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Demo: clues for one healthy, one F1 and one F2 game.")
-    parser.parse_args()
-    cfg = load_config()
-    train = load_scenarios("train")
-
-    # One gradual-or-abrupt example per class (the first of each in the shuffled list).
-    picks = [next(s for s in train if s.fault == f) for f in ("healthy", "F1", "F2")]
-
-    fig, axes = plt.subplots(4, 1, figsize=(9, 9), sharex=True)
-    shown = ("u_mean", "resid_mean", "err_mean", "level_slope")
-    print(f"{'game':10s} {'fault':12s} " + " ".join(f"{n:>22s}" for n in FEATURE_NAMES))
-    for scn in picks:
-        res = run_scenario(scn, cfg)
-        t_end, X = features_from_result(res, cfg)
-
-        # Average of each clue before vs. after the fault (healthy game: split at 300 s).
-        split_t = scn.onset_s if scn.fault != "healthy" else 300.0
-        before, after = X[t_end < split_t].mean(axis=0), X[t_end >= split_t + 60].mean(axis=0)
-        label = f"{scn.fault} {scn.shape}".strip()
-        cells = " ".join(f"{b:+10.4f} → {a:+9.4f}" for b, a in zip(before, after))
-        print(f"{scn.id:10s} {label:12s} {cells}")
-
-        for ax, name in zip(axes, shown):
-            line, = ax.plot(t_end, X[:, FEATURE_NAMES.index(name)], label=f"{scn.id}: {label}")
-            if scn.fault != "healthy":
-                ax.axvline(scn.onset_s, color=line.get_color(), lw=0.8, ls=":")
-    for ax, name in zip(axes, shown):
-        ax.set_ylabel(name)
-    axes[0].legend(fontsize=8)
-    axes[0].set_title("Clues over time (dotted line = fault onset), config A")
-    axes[-1].set_xlabel("window end time [s]")
-    fig.tight_layout()
-    FIGURES_DIR.mkdir(exist_ok=True)
-    out = FIGURES_DIR / "features_example.png"
-    fig.savefig(out, dpi=150)
-    plt.close(fig)
-    print(f"(columns: before fault → after fault + 60 s)\nsaved {out.relative_to(FIGURES_DIR.parent)}")
-
-
-if __name__ == "__main__":
-    main()
