@@ -68,10 +68,10 @@ def make_controller(gains: dict, cfg: dict) -> PIController:
 
 
 def run(cfg: dict, fault: Fault | None, config_id: str, seed: int,
-        switch_on: tuple[str, ...] | None = None, detector=None) -> SimResult:
+        switch_on: tuple[str, ...] | None = None) -> SimResult:
     """Simulate one game. switch_on overrides detector.switch_on (feasibility.py uses
-    ("F1", "F2") to show what swapping on F1 would do). detector overrides the saved
-    model for B/C (used by tests); by default it is loaded from models/."""
+    ("F1", "F2") to show what swapping on F1 would do). B and C load their saved
+    detector from models/."""
     sim = cfg["sim"]
     dt, sp = sim["dt"], sim["setpoint"]
     n = int(round(sim["duration"] / dt))
@@ -91,7 +91,7 @@ def run(cfg: dict, fault: Fault | None, config_id: str, seed: int,
         # Imported here to avoid an import cycle (features.py imports this module).
         from ftc.detectors import load_detector
         from ftc.features import HealthyTwin, clues
-        model = detector if detector is not None else load_detector(config_id)
+        model = load_detector(config_id)
         twin = HealthyTwin(cfg)
         w = int(round(cfg["detector"]["window_s"] / dt))
         hop = int(round(cfg["detector"]["hop_s"] / dt))
