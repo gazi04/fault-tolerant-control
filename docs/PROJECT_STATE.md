@@ -46,7 +46,7 @@ Status keys: `[x]` done, `[~]` in progress, `[ ]` not started.
 - [x] **Step 10, the watchmen** (`uv run python -m ftc.train_detector`): threshold alarm B and Random Forest C trained and cross-validated by game (D25). **Window level: B ≈ C (99.1% vs. 99.2%).**
 - [x] **Step 11, watchmen in the loop** (`uv run python -m ftc.debounce`, `uv run python -m ftc.loop_demo`): configs B and C run in `simulate.run`; debounce N = 6 answers (6 s) chosen on practice data; swap on F2, alarm on F1 (D26)
 - [x] **Step 12, test runs** (`uv run python -m ftc.experiment`): 100 test scenarios × A/B/C/D (D27; full results in `docs/RESULTS.md`). F2: C −29% time out of spec vs. A, **B ≈ C** (no significant difference); 0 false swaps
-- [ ] Step 13: figures and tables for the paper from `results/experiment_*.csv`
+- [x] **Step 13, paper figures and tables** (`uv run python -m ftc.paper_figures [--lang sq|en]`): 5 figures in `ftc/figures/paper/` (Albanian) and `paper_en/`, 4 tables in `ftc/results/paper_tables/` (D28). **Simulator part (G2) complete.**
 
 ### G3. Paper (.docx, IMRaD)
 - [ ] Read the 15 papers; take notes per paper (system, method, result, limitation)
@@ -100,12 +100,15 @@ Answered on 2026-12-17: Python setup (D9), defaults (D10), small A–D gap (D11)
 
 **Waiting for the student. Nothing starts without a go-ahead (D17).**
 1. ~~Decide D15, D16 and run length~~ done (D20, D21).
-2. Steps 7–12 are done (D22–D27). Next is **step 13, figures and tables** for the Results section. Wait for the student's go-ahead.
+2. **The simulator (G2) is complete** (steps 1–13, D22–D28). Next is the **paper (G3)**: read the papers, then Introduction, Methods, Results (use the figures and tables from D28), Discussion. Wait for the student's go-ahead.
+   - The student should check the Albanian terms in the figures and tables (D28).
    - Key results (D27): reconfiguration helps on F2 (−29%); the simple alarm is as good as the AI; the AI fails outside its training range (late F1 windows).
 3. In parallel, the student reads the papers and drafts the Introduction (G3).
 
 ## Session log
 
+- **2026-12-18 (6):** Simulator verified: a clean rebuild is byte-identical (56 files), and the independent physics/control checks pass. A necessity audit lists removal candidates (D29). Nothing removed.
+- **2026-12-18 (5):** Step 13 (paper figures and tables) planned in 3 review rounds, built and verified (D28). Not committed yet.
 - **2026-12-18 (4):** `CLAUDE.md` updated with the student's approval: docs map incl. `RESULTS.md`, D17 working rules, all step 7–12 commands, module overview, pre-registration rule, git status.
 - **2026-12-18 (3):** Results written up in `docs/RESULTS.md` (all numbers from `ftc/results/experiment_*.csv`). Verification complete: serial vs. parallel identical; earlier outputs unchanged.
 - **2026-12-18 (2):** Step 12 (test runs) planned in 3 review rounds, built and verified (D27). Not committed yet.

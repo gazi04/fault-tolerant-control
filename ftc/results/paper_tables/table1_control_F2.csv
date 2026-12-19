@@ -1,0 +1,13 @@
+﻿Defekti,Forma,Konfigurimi,Skenarë,Koha jashtë spec. [s],Ndryshimi vs A [%],IAE [m·s],IAE vs A [%],Devijimi maks. [mm],Koha e rikuperimit [s]
+F2,të gjitha,A: PI fiks,35,247.6,–,13.17,–,57.4,292.0
+F2,të gjitha,B: detektor me prag,35,173.4,-30.0,9.00,-31.6,44.3,219.8
+F2,të gjitha,C: Random Forest,35,174.9,-29.4,9.08,-31.0,44.7,221.0
+F2,të gjitha,D: orakull,35,166.9,-32.6,8.66,-34.2,42.7,215.0
+F2,i menjëhershëm,A: PI fiks,18,239.2,–,13.23,–,61.5,249.9
+F2,i menjëhershëm,B: detektor me prag,18,177.2,-25.9,9.30,-29.7,49.9,188.1
+F2,i menjëhershëm,C: Random Forest,18,178.7,-25.3,9.37,-29.1,50.3,189.5
+F2,i menjëhershëm,D: orakull,18,167.7,-29.9,8.73,-34.0,46.8,179.6
+F2,gradual,A: PI fiks,17,256.5,–,13.10,–,53.1,336.6
+F2,gradual,B: detektor me prag,17,169.3,-34.0,8.69,-33.7,38.4,253.4
+F2,gradual,C: Random Forest,17,170.9,-33.4,8.77,-33.0,38.7,254.4
+F2,gradual,D: orakull,17,166.1,-35.3,8.59,-34.4,38.2,252.6

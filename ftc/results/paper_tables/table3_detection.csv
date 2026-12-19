@@ -1,0 +1,4 @@
+﻿Konfigurimi,Ndërrime të gabuara,Alarme të rreme,Diagnoza të gabuara,Defekte të humbura,Vonesa mediana / maks. [s] F1 i menjëhershëm,Vonesa mediana / maks. [s] F1 gradual,Vonesa mediana / maks. [s] F2 i menjëhershëm,Vonesa mediana / maks. [s] F2 gradual
+B: detektor me prag,0,0,0,0 / 70,7.5 / 8.9,17.9 / 22.4,7.5 / 8.6,19.6 / 27.3
+C: Random Forest,0,0,0,0 / 70,7.1 / 7.9,16.9 / 21.4,7.4 / 7.8,18.8 / 26.3
+D: orakull,0,0,0,0 / 70,0.0 / 0.0,0.0 / 0.0,0.0 / 0.0,0.0 / 0.0

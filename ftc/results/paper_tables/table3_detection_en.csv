@@ -1,0 +1,4 @@
+﻿Configuration,False switches,False alarms,Wrong diagnoses,Missed faults,Delay median / max [s] F1 abrupt,Delay median / max [s] F1 gradual,Delay median / max [s] F2 abrupt,Delay median / max [s] F2 gradual
+B: threshold detector,0,0,0,0 / 70,7.5 / 8.9,17.9 / 22.4,7.5 / 8.6,19.6 / 27.3
+C: Random Forest,0,0,0,0 / 70,7.1 / 7.9,16.9 / 21.4,7.4 / 7.8,18.8 / 26.3
+D: oracle,0,0,0,0 / 70,0.0 / 0.0,0.0 / 0.0,0.0 / 0.0,0.0 / 0.0

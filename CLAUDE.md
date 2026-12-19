@@ -47,9 +47,10 @@ uv run python -m ftc.train_detector   # step 10: CV + final detectors → models
 uv run python -m ftc.debounce         # step 11: choose debounce N from out-of-fold predictions → results/debounce_choice.csv
 uv run python -m ftc.loop_demo        # step 11: A/B/C/D on handmade scenarios → figures/loop_example.png
 uv run python -m ftc.experiment       # step 12: 100 test scenarios × A–D → results/experiment_*.csv (~3.5 min, --workers N)
+uv run python -m ftc.paper_figures    # step 13: paper figures (figures/paper/, --lang en → figures/paper_en/) and tables (results/paper_tables/)
 ```
 
-The pipeline order matters: scenarios → generate_data → train_detector → debounce → experiment. Everything is deterministic (fixed seeds), and the verification checks compare reruns byte for byte. There are no unit tests. Every parameter lives in `ftc/config.yaml`. Paths come from `ftc/src/ftc/config.py` (`data/`, `models/`, `results/` and `figures/` are under `ftc/`).
+The pipeline order matters: scenarios → generate_data → train_detector → debounce → experiment → paper_figures. Everything is deterministic (fixed seeds), and the verification checks compare reruns byte for byte. There are no unit tests. Every parameter lives in `ftc/config.yaml`. Paths come from `ftc/src/ftc/config.py` (`data/`, `models/`, `results/` and `figures/` are under `ftc/`).
 
 How the modules fit together:
 - `plant.py`: nonlinear tank, RK4 step, and `Fault`, which gives a time-varying multiplier on c_v (F1) or the pump capacity (F2).
@@ -64,7 +65,7 @@ How the modules fit together:
 - `scenarios.py`: the train/test scenario lists. `generate_data.py`: labeled windows (config A only).
 - `detectors.py`: `ThresholdDetector` (B), the RF helpers (C) and `load_detector()`.
 - `train_detector.py`: GroupKFold CV by scenario.
-- `experiment.py`: the test runs plus statistics (paired bootstrap CI, Wilcoxon).
+- `experiment.py`: the test runs plus statistics (paired bootstrap CI, Wilcoxon). `paper_figures.py`: paper figures and tables; the Albanian labels are in its `LABELS` / `TABLE_HEAD` dictionaries.
 - `metrics.py`: computed on the **true** level after the fault onset.
 
 Key physics fact (D15, D16, approved in D20): Kc = A/(k_p*lambda) does not depend on the valve coefficient, so reconfiguration helps for F2 (pump) but not F1 (valve). Don't "fix" this by adding artificial dynamics (D11).

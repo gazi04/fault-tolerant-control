@@ -1,0 +1,3 @@
+﻿Detector,Macro F1 (test),Macro F1 (CV),Recall fault-free,Recall F1: clogged valve,Recall F2: pump degradation,False-alarm rate
+B: threshold detector,0.9936,0.9907,0.999,0.989,0.9875,0.10%
+C: Random Forest,0.9779,0.9912,0.9986,0.9279,0.9886,0.14%

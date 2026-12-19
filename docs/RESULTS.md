@@ -110,7 +110,20 @@ On fault-free scenarios, B − A and C − A are exactly 0 (no false switches).
 4. **Clogged valve (F1):** reconfiguring the PI can't help (a structural result, D16). Detection still provides a correct operator alarm in 35/35 scenarios.
 5. **Interpretation for the broader claim:** AI works well as a supervisor of classical control. But for a simple, well-modelled process, a well-designed classical supervisor is equally effective. The added value of ML should be expected in more complex processes (many variables, imperfect models).
 
-## 5. Limitations (for the Discussion)
+## 5. Figures and tables for the paper (D28)
+
+| Item | File | Shows |
+|---|---|---|
+| Fig. 1 | `ftc/figures/paper/fig1_time_out_of_spec.png` | Mean time out of spec, A–D, F1 and F2, 95% CI |
+| Fig. 2 | `fig2_example_runs.png` | Level and pump command, test_005 (F2) and test_023 (F1) |
+| Fig. 3 | `fig3_paired_differences.png` | Per-scenario paired differences on F2 |
+| Fig. 4 | `fig4_detection_delay.png` | Detection delay, B vs. C |
+| Fig. 5 | `fig5_recall_vs_time.png` | Window recall vs. time since onset (RF extrapolation) |
+| Tables 1–4 | `ftc/results/paper_tables/` | Control (F2), paired tests, detection, window metrics |
+
+The English copies are in `ftc/figures/paper_en/` and the `*_en.csv` tables.
+
+## 6. Limitations (for the Discussion)
 
 - The healthy-process model used for the residual is exact (the same equations as the plant), so detection may look optimistic (D23).
 - There is one simple single-loop process and two fault types. F3 (sensor drift) wasn't simulated.

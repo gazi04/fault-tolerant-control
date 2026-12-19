@@ -1,0 +1,13 @@
+﻿Fault,Shape,Configuration,Scenarios,Time out of spec [s],Change vs A [%],IAE [m·s],IAE vs A [%],Max deviation [mm],Recovery time [s]
+F2,all,A: fixed PI,35,247.6,–,13.17,–,57.4,292.0
+F2,all,B: threshold detector,35,173.4,-30.0,9.00,-31.6,44.3,219.8
+F2,all,C: Random Forest,35,174.9,-29.4,9.08,-31.0,44.7,221.0
+F2,all,D: oracle,35,166.9,-32.6,8.66,-34.2,42.7,215.0
+F2,abrupt,A: fixed PI,18,239.2,–,13.23,–,61.5,249.9
+F2,abrupt,B: threshold detector,18,177.2,-25.9,9.30,-29.7,49.9,188.1
+F2,abrupt,C: Random Forest,18,178.7,-25.3,9.37,-29.1,50.3,189.5
+F2,abrupt,D: oracle,18,167.7,-29.9,8.73,-34.0,46.8,179.6
+F2,gradual,A: fixed PI,17,256.5,–,13.10,–,53.1,336.6
+F2,gradual,B: threshold detector,17,169.3,-34.0,8.69,-33.7,38.4,253.4
+F2,gradual,C: Random Forest,17,170.9,-33.4,8.77,-33.0,38.7,254.4
+F2,gradual,D: oracle,17,166.1,-35.3,8.59,-34.4,38.2,252.6

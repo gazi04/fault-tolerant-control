@@ -1,0 +1,3 @@
+﻿Detektori,F1 makro (test),F1 makro (CV),Recall pa defekt,Recall F1: valvulë e bllokuar,Recall F2: degradim i pompës,Shkalla e alarmeve të rreme
+B: detektor me prag,0.9936,0.9907,0.999,0.989,0.9875,0.10%
+C: Random Forest,0.9779,0.9912,0.9986,0.9279,0.9886,0.14%

@@ -261,3 +261,51 @@ Results from `ftc/results/feasibility_summary.csv` (SIMC, 5 seeds, fault at 200 
   - healthy A has 0 s out of spec (max deviation 0.37 mm).
   - **Serial (1 worker) vs. parallel (8 workers): all 6 CSVs byte-identical.**
   - Earlier outputs unchanged after rerunning `scenarios`, `generate_data`, `feasibility`, `train_detector` and `debounce`.
+
+## D28. Paper figures and tables, step 13 (2026-12-18)
+- **Decision:** built with the student's go-ahead and Claude's defaults (plan reviewed in 3 rounds). `uv run python -m ftc.paper_figures [--lang sq|en]` builds everything from the step 12 CSVs.
+- **Figures** (300 dpi; Albanian in `ftc/figures/paper/`, English copy in `ftc/figures/paper_en/`):
+  1. `fig1_time_out_of_spec`: mean time out of spec per configuration with a 95% bootstrap CI (values in `results/experiment_mean_ci.csv`).
+  2. `fig2_example_runs`: level and pump command for one F2 (test_005) and one F1 (test_023) scenario.
+     - They were chosen by a fixed rule: the abrupt scenario closest to the group median, so there is no cherry-picking.
+     - B is drawn dashed because it overlaps C.
+  3. `fig3_paired_differences`: per-scenario paired differences on F2 (C−A, B−A, C−B, D−C), with the mean and 95% CI.
+  4. `fig4_detection_delay`: B vs. C delay per scenario, with medians.
+  5. `fig5_recall_vs_time`: window recall vs. time since onset. It shows the Random Forest dropping to 0.72 beyond the training horizon on F1 (`results/experiment_recall_by_time.csv`).
+- **Tables** (`ftc/results/paper_tables/`, UTF-8 with BOM for Word/Excel, Albanian plus an `_en` copy):
+  1. control metrics on F2;
+  2. paired tests;
+  3. detection;
+  4. window metrics, test vs. CV.
+- **Style:** fixed categorical colors (A blue, B orange, C aqua, D yellow), thin marks, a legend plus direct labels, one y-axis per panel. Healthy runs (0 s out of spec for all configurations) are mentioned in captions, not plotted.
+- **Albanian terms (the student must check):** PI fiks, detektor me prag, orakull, valvulë e bllokuar, degradim i pompës, koha jashtë specifikimit, vonesa e detektimit, i menjëhershëm / gradual, ndërrim, IB 95% (interval besueshmërie). They're all in the `LABELS` / `TABLE_HEAD` dictionaries at the top of `paper_figures.py`.
+- **Verified:**
+  - asserts: the re-run scenarios reproduce `experiment_runs.csv` exactly (time out of spec, switch time), and the recall by time matches `experiment_window_metrics.csv`;
+  - the tables match the source CSVs;
+  - every PNG was inspected (label collisions fixed);
+  - a rerun gives identical tables and CSVs;
+  - the step 12 CSVs are unchanged.
+
+## D29. Simulator verification and necessity audit (2026-12-18)
+- **Clean rebuild:** source only (no data, models, results or figures), fresh `uv sync`, the full pipeline run (scenarios → generate_data → feasibility → train_detector → debounce → experiment → paper_figures sq/en, plus the demos). **All 56 generated files are byte-identical to the repo**, models and PNGs included.
+  - Not regenerable: `feasibility_summary_imc.csv` / `_simc.csv`. These were hand-copied (D19) and are only evidence for D15.
+- **Independent checks against hand calculation (all pass):**
+  - operating point u0 = 0.50026;
+  - linear model τ = 114.2 s, K = 1.599;
+  - SIMC gains Kc = 2.381, Ti = 114.2 s;
+  - RK4 matches fine Euler within 1e-6 m;
+  - **closed-loop 63% rise time 30.0 s = λ** (the design target is met);
+  - steady pump command after a fault matches physics: F1 u = c_v·u0, F2 u = u0/pump factor, both within 0.1%;
+  - time out of spec equals a hand count;
+  - training and test scenarios and their noise seeds are disjoint;
+  - test fault magnitudes lie inside the training range.
+- **Necessity audit:**
+  - **Needed:** every module in the pipeline above plus `config.yaml`. Each one feeds the paper's numbers, figures or method.
+  - **Supporting:** `feasibility.py` (justifies D15/D16).
+  - **Not needed (candidates to remove, waiting for the student's decision):**
+    - `ftc/__init__.py` `main()` and the `[project.scripts]` entry (uv placeholders);
+    - the empty `README.md`;
+    - the unused `detector=` parameter of `simulate.run`;
+    - `loop_demo.py` + `figures/loop_example.png` (superseded by fig2);
+    - the 12 `figures/feasibility_*.png` and `figures/features_example.png` / `detector_cv_*.png` / `rf_feature_importance.png` (not in the paper unless the student wants them in Methods);
+    - `data/train_windows_summary.csv` (informational only).
