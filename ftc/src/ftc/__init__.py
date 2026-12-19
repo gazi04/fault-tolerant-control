@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from ftc!")
+"""ftc: fault-tolerant control simulation (tank level, PID reconfiguration, fault detectors)."""
