@@ -39,13 +39,11 @@ uv package project in `ftc/` (import name `ftc`, Python 3.13). Run everything fr
 ```bash
 uv sync                               # install dependencies
 uv run python -m ftc.tuning           # print linearized models and PI gains
-uv run python -m ftc.feasibility      # A vs. D check → results/feasibility*.csv, figures/feasibility_*.png
+uv run python -m ftc.feasibility      # A vs. D check → results/feasibility*.csv
 uv run python -m ftc.scenarios        # step 7: train/test scenario lists → data/scenarios_*.csv
-uv run python -m ftc.features         # step 8: feature demo → figures/features_example.png
 uv run python -m ftc.generate_data    # step 9: labeled training windows → data/train_windows.npz
-uv run python -m ftc.train_detector   # step 10: CV + final detectors → models/, results/detector_cv_*.csv
+uv run python -m ftc.train_detector   # step 10: CV + final detectors → models/, results/detector_cv_*.csv (no figures)
 uv run python -m ftc.debounce         # step 11: choose debounce N from out-of-fold predictions → results/debounce_choice.csv
-uv run python -m ftc.loop_demo        # step 11: A/B/C/D on handmade scenarios → figures/loop_example.png
 uv run python -m ftc.experiment       # step 12: 100 test scenarios × A–D → results/experiment_*.csv (~3.5 min, --workers N)
 uv run python -m ftc.paper_figures    # step 13: paper figures (figures/paper/, --lang en → figures/paper_en/) and tables (results/paper_tables/)
 ```

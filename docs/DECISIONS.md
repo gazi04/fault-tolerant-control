@@ -309,3 +309,15 @@ Results from `ftc/results/feasibility_summary.csv` (SIMC, 5 seeds, fault at 200 
     - `loop_demo.py` + `figures/loop_example.png` (superseded by fig2);
     - the 12 `figures/feasibility_*.png` and `figures/features_example.png` / `detector_cv_*.png` / `rf_feature_importance.png` (not in the paper unless the student wants them in Methods);
     - `data/train_windows_summary.csv` (informational only).
+
+## D30. Unneeded items removed (2026-12-18)
+- **Decision:** the student approved removing the D29 candidates. The generating code went too, so reruns don't recreate them.
+  - deleted `loop_demo.py` and `figures/loop_example.png` (superseded by fig2);
+  - deleted the feature demo (`features.main`, `figures/features_example.png`), so `features.py` is a library only;
+  - deleted the plotting in `feasibility.py` (12 `figures/feasibility_*.png`) and `train_detector.py` (`detector_cv_confusion.png`, `rf_feature_importance.png`). Their CSVs remain;
+  - deleted `data/train_windows_summary.csv` and its writer in `generate_data.py`;
+  - deleted the `detector=` parameter of `simulate.run`;
+  - deleted the uv placeholders: `ftc/__init__.py` `main()` (now a docstring), the `[project.scripts]` entry, and `ftc/README.md` plus its `readme` line in `pyproject.toml`;
+  - lint (ruff F rules) fixed 2 leftovers: an unused import and a needless f-string.
+- **Kept:** all CSV results, models, data, `figures/paper*/`, and the hand-copied `feasibility_summary_imc/_simc.csv` (D15 evidence).
+- Everything removed is still in git history.

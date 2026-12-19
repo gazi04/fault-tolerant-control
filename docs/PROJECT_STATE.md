@@ -44,7 +44,7 @@ Status keys: `[x]` done, `[~]` in progress, `[ ]` not started.
 - [x] **Step 8, features** (`uv run python -m ftc.features`): 7 clues per 10 s window, every 1 s (D23)
 - [x] **Step 9, practice data** (`uv run python -m ftc.generate_data`): 141,840 labeled windows from 240 games (D24)
 - [x] **Step 10, the watchmen** (`uv run python -m ftc.train_detector`): threshold alarm B and Random Forest C trained and cross-validated by game (D25). **Window level: B ≈ C (99.1% vs. 99.2%).**
-- [x] **Step 11, watchmen in the loop** (`uv run python -m ftc.debounce`, `uv run python -m ftc.loop_demo`): configs B and C run in `simulate.run`; debounce N = 6 answers (6 s) chosen on practice data; swap on F2, alarm on F1 (D26)
+- [x] **Step 11, watchmen in the loop** (`uv run python -m ftc.debounce`; the demo `loop_demo` was removed later, D30): configs B and C run in `simulate.run`; debounce N = 6 answers (6 s) chosen on practice data; swap on F2, alarm on F1 (D26)
 - [x] **Step 12, test runs** (`uv run python -m ftc.experiment`): 100 test scenarios × A/B/C/D (D27; full results in `docs/RESULTS.md`). F2: C −29% time out of spec vs. A, **B ≈ C** (no significant difference); 0 false swaps
 - [x] **Step 13, paper figures and tables** (`uv run python -m ftc.paper_figures [--lang sq|en]`): 5 figures in `ftc/figures/paper/` (Albanian) and `paper_en/`, 4 tables in `ftc/results/paper_tables/` (D28). **Simulator part (G2) complete.**
 
@@ -94,7 +94,7 @@ Answered on 2026-12-17: Python setup (D9), defaults (D10), small A–D gap (D11)
 
 **In simple words:** when the pump gets weaker, the controller must push harder, and the backup controller does exactly that, so swapping helps a lot. When the valve clogs, the normal controller already copes, so swapping changes almost nothing (it is even slightly worse).
 
-**Technical:** the predicted risk was confirmed and quantified (D16). Kc = A/(k_p*lambda) does not depend on the valve coefficient, so a backup PID for a clogged valve can't help: the oracle switch is 4–5% worse than the fixed PI. A weaker pump (F2) lowers the loop gain, and the retuned backup cuts time out of spec by 18–97%. Pure IMC tuning (Ti = tau) made the F1 backup much worse; the SIMC integral rule fixes that (D15). The SIMC/IMC tuning method still needs a citation (not in `literature/`). Figures: `ftc/figures/feasibility_*.png`.
+**Technical:** the predicted risk was confirmed and quantified (D16). Kc = A/(k_p*lambda) does not depend on the valve coefficient, so a backup PID for a clogged valve can't help: the oracle switch is 4–5% worse than the fixed PI. A weaker pump (F2) lowers the loop gain, and the retuned backup cuts time out of spec by 18–97%. Pure IMC tuning (Ti = tau) made the F1 backup much worse; the SIMC integral rule fixes that (D15). The SIMC/IMC tuning method still needs a citation (not in `literature/`). (The feasibility figures were removed in D30; the numbers are in `ftc/results/feasibility_summary.csv`.)
 
 ## Next action
 
@@ -107,6 +107,7 @@ Answered on 2026-12-17: Python setup (D9), defaults (D10), small A–D gap (D11)
 
 ## Session log
 
+- **2026-12-18 (7):** Unneeded items removed with the student's approval (D30). The pipeline was rerun, and every remaining output is byte-identical.
 - **2026-12-18 (6):** Simulator verified: a clean rebuild is byte-identical (56 files), and the independent physics/control checks pass. A necessity audit lists removal candidates (D29). Nothing removed.
 - **2026-12-18 (5):** Step 13 (paper figures and tables) planned in 3 review rounds, built and verified (D28). Not committed yet.
 - **2026-12-18 (4):** `CLAUDE.md` updated with the student's approval: docs map incl. `RESULTS.md`, D17 working rules, all step 7–12 commands, module overview, pre-registration rule, git status.
