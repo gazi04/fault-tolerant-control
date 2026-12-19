@@ -18,13 +18,11 @@ Labeling rule (label by time, not by game):
 
 Outputs:
     data/train_windows.npz          X, y, game_id, t_end, t_since_onset, names
-    data/train_windows_summary.csv  one row per game: windows per label
 
 Run: uv run python -m ftc.generate_data
 """
 
 import argparse
-import csv
 
 import numpy as np
 
@@ -36,7 +34,6 @@ CLASS_NAMES = ("healthy", "F1", "F2")
 CLASS_INDEX = {name: i for i, name in enumerate(CLASS_NAMES)}
 
 NPZ_PATH = DATA_DIR / "train_windows.npz"
-SUMMARY_PATH = DATA_DIR / "train_windows_summary.csv"
 
 
 def label_windows(scn: Scenario, t_end: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -97,19 +94,9 @@ def validate(data: dict, scenarios: list[Scenario]) -> None:
             f"{scn.id}: label switch at {te[first_faulty]} s, onset {scn.onset_s} s"
 
 
-def save(data: dict, scenarios: list[Scenario]) -> None:
+def save(data: dict) -> None:
     DATA_DIR.mkdir(exist_ok=True)
     np.savez_compressed(NPZ_PATH, **data)
-    with open(SUMMARY_PATH, "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["game_id", "fault", "shape", "onset_s", "magnitude", "windows",
-                    "healthy_windows", "fault_windows"])
-        for scn in scenarios:
-            labels = data["y"][data["game_id"] == scn.id]
-            w.writerow([scn.id, scn.fault, scn.shape,
-                        "" if scn.fault == "healthy" else scn.onset_s,
-                        "" if scn.fault == "healthy" else scn.magnitude,
-                        len(labels), int((labels == 0).sum()), int((labels != 0).sum())])
 
 
 def print_summary(data: dict) -> None:
@@ -131,9 +118,9 @@ def main() -> None:
     print(f"playing {len(scenarios)} practice games with config A ...")
     data = build_dataset(cfg, scenarios)
     validate(data, scenarios)
-    save(data, scenarios)
+    save(data)
     print_summary(data)
-    print(f"\nsaved {NPZ_PATH.relative_to(DATA_DIR.parent)} and {SUMMARY_PATH.relative_to(DATA_DIR.parent)}")
+    print(f"\nsaved {NPZ_PATH.relative_to(DATA_DIR.parent)}")
 
 
 if __name__ == "__main__":
