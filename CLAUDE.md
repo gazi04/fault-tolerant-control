@@ -19,6 +19,8 @@ A master's seminar project for the course "Control Theory and Practice" (Teoria 
 | `docs/RESULTS.md` | Write-up of the test-set experiment (step 12): tables, statistics, findings, limitations |
 | `docs/Control_Theory_Seminar_Project_Brief.md` | Original planning brief: simulation design, metrics, configs A/B/C/D, planned code layout |
 
+The paper itself is `TKP_SKIA_Projekt_RaportiTeknik_26171024_GazmendHalili.docx` (repo root). Format and title are in D31: Albanian headings, a separate literature review, IEEE references, **no figures (tables only)**. Edit it only when the student says so. Course materials (syllabus, lecture slides) are in `/home/gazi/Documents/master/kontrolla/` (D32).
+
 ## How we work (D17): mandatory
 
 - **Never act without an explicit go-ahead from the student**: no code, file edits, installs or runs until asked. Propose the next step, then wait.

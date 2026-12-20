@@ -18,6 +18,8 @@ Research questions RQ1–RQ4 are listed in `Control_Theory_Seminar_Project_Brief
 ## Deliverable
 
 - Seminar paper, **.docx, IMRaD format, written in Albanian** (code and docs in English, D14). About 30% of the course grade, and the course fails without it.
+- Title: *Kontroll tolerant ndaj defekteve me detektim të bazuar në mësim makinerik: krahasim me kontrolluesin PID fiks* (D31).
+- Template: `TKP_SKIA_Projekt_RaportiTeknik_26171024_GazmendHalili.docx` (repo root); IEEE references, no figures, tables only (D31).
 - **Deadline: 2027-01-10, 23:59 Europe/Tirane.**
 - Possible presentation in week 14 of the course.
 - The paper is the student's own work. Claude helps with structure, clarity, checking and the code.
@@ -48,9 +50,11 @@ Status keys: `[x]` done, `[~]` in progress, `[ ]` not started.
 - [x] **Step 12, test runs** (`uv run python -m ftc.experiment`): 100 test scenarios × A/B/C/D (D27; full results in `docs/RESULTS.md`). F2: C −29% time out of spec vs. A, **B ≈ C** (no significant difference); 0 false swaps
 - [x] **Step 13, paper figures and tables** (`uv run python -m ftc.paper_figures [--lang sq|en]`): 5 figures in `ftc/figures/paper/` (Albanian) and `paper_en/`, 4 tables in `ftc/results/paper_tables/` (D28). **Simulator part (G2) complete.**
 
-### G3. Paper (.docx, IMRaD)
+### G3. Paper (.docx, IMRaD; format in D31)
+- [x] Format decided: Albanian headings, separate literature review, IEEE, no figures (D31)
+- [x] Title chosen (D31)
 - [ ] Read the 15 papers; take notes per paper (system, method, result, limitation)
-- [ ] Finalize the title
+- [ ] Fix the template: Albanian headings, numbering (doubled "4"), remove the sample figure and table and "Lista e figurave", fill in the title. Only when the student says so (D31).
 - [ ] Introduction, including background, literature review and gap (planned by Dec 24)
 - [ ] Methods (after G2 is stable)
 - [ ] Results (numbers only from `results/`)
@@ -83,7 +87,7 @@ Fallback if behind: F2 only, configs A and C, about 30 scenarios (D20). The lite
 Answered on 2026-12-17: Python setup (D9), defaults (D10), small A–D gap (D11), backup bank (D12), threshold signals (D13), spec band (D10), language (D14).
 
 1. ~~Git repo~~ **Done:** the student created the repo and made 5 commits (D19). `CLAUDE.md` and `docs/` aren't committed yet.
-2. Grading rubric: the student doesn't know. Ask the professor if possible.
+2. ~~Grading rubric~~ **Answered:** no specific instructions; the format is the student's choice (D31).
 3. Slides for week 14: unknown, low priority.
 4. Review the draft code in `ftc/` (D18). The student committed it, so it stays; a review of the content is still open.
 5. ~~D15 and D16~~ **Approved** (D20).

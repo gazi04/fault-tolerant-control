@@ -321,3 +321,15 @@ Results from `ftc/results/feasibility_summary.csv` (SIMC, 5 seeds, fault at 200 
   - lint (ruff F rules) fixed 2 leftovers: an unused import and a needless f-string.
 - **Kept:** all CSV results, models, data, `figures/paper*/`, and the hand-copied `feasibility_summary_imc/_simc.csv` (D15 evidence).
 - Everything removed is still in git history.
+
+## D31. Paper format, template and title (2026-12-19)
+- **Decision (the student's answers):**
+  - **Template:** `TKP_SKIA_Projekt_RaportiTeknik_26171024_GazmendHalili.docx` in the repo root. The student adapted it from the PLC course template (the `.bak` copy is the untouched original). Its look stays: Letter, 1-inch margins, Calibri 11, page numbers, an automatic table of contents, numbered captions.
+  - **No specific instructions from the professor:** the format is the student's choice.
+  - **Sections, headings in Albanian:** Abstrakti · 1 Hyrje · 2 Rishikimi i literaturës · 3 Metodologjia · 4 Rezultatet · 5 Diskutimi · 6 Përfundimi · Referencat. Front matter: Përmbajtja · Lista e tabelave. This fixes the template's doubled "4".
+  - **The literature review is its own section (2).** This supersedes D2's "inside the Introduction". The Conclusion is its own section (6).
+  - **References: IEEE** (numbered [1], [2]), not the template's APA.
+  - **No figures in the paper, tables only.** The student chose this over using the D28 figures. Results go in tables; the example runs (fig2) are described in text; the content of fig5 comes from `results/experiment_recall_by_time.csv`. "Lista e figurave" comes out of the template. The D28 figures stay in `ftc/figures/paper*/` (possibly for the week 14 slides).
+  - **Title:** *Kontroll tolerant ndaj defekteve me detektim të bazuar në mësim makinerik: krahasim me kontrolluesin PID fiks* (fault-tolerant control with ML-based detection, compared with a fixed PID). "Mësimi makinerik" is the professor's own term (lecture 8, slide 2).
+  - **Claude edits the `.docx` only when the student says so.** Writing works step by step on the student's instructions (D17). The argument stays the student's own.
+- **Why:** these are the student's answers to Claude's questions about the template.

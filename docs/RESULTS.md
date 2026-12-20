@@ -112,6 +112,8 @@ On fault-free scenarios, B − A and C − A are exactly 0 (no false switches).
 
 ## 5. Figures and tables for the paper (D28)
 
+> **Update (D31):** the paper uses **no figures**, only tables. The figures below stay for checking and possibly for the week 14 slides. The fig1/fig3/fig4/fig5 content goes into tables; fig2 is described in text.
+
 | Item | File | Shows |
 |---|---|---|
 | Fig. 1 | `ftc/figures/paper/fig1_time_out_of_spec.png` | Mean time out of spec, A–D, F1 and F2, 95% CI |
