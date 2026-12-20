@@ -333,3 +333,13 @@ Results from `ftc/results/feasibility_summary.csv` (SIMC, 5 seeds, fault at 200 
   - **Title:** *Kontroll tolerant ndaj defekteve me detektim të bazuar në mësim makinerik: krahasim me kontrolluesin PID fiks* (fault-tolerant control with ML-based detection, compared with a fixed PID). "Mësimi makinerik" is the professor's own term (lecture 8, slide 2).
   - **Claude edits the `.docx` only when the student says so.** Writing works step by step on the student's instructions (D17). The argument stays the student's own.
 - **Why:** these are the student's answers to Claude's questions about the template.
+
+## D32. Course materials as sources (2026-12-19)
+- **Decision:** the syllabus and lecture slides in `/home/gazi/Documents/master/kontrolla/` (outside the repo) are allowed sources for background statements. The file names are "Java N.pptx" (java = week); lectures 1–6 and 8 exist. The semester is still running, so more will come. The mapping of slides to paper sections is in `LITERATURE.md`.
+- **Syllabus facts:**
+  - the seminar paper is 30% of the grade;
+  - week 14 is "Prezantimi i punimeve nga studentët" (student presentations);
+  - Python is a named course tool;
+  - the main textbooks are Åström & Murray (2020) and Raol & Ayyagari (2020).
+- **Why:** the student supplied them. Citing the professor's own material ties the paper to the course. The slides support general background only; specific claims still need the papers in `literature/`.
+- **IEEE format for a lecture:** `R. Ramadani, "<lecture title>," lecture slides, Teoria e kontrollës dhe praktikës, Univ. "Kadri Zeka", Gjilan, 2026.`

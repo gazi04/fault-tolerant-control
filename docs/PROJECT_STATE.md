@@ -17,11 +17,11 @@ Research questions RQ1–RQ4 are listed in `Control_Theory_Seminar_Project_Brief
 
 ## Deliverable
 
-- Seminar paper, **.docx, IMRaD format, written in Albanian** (code and docs in English, D14). About 30% of the course grade, and the course fails without it.
+- Seminar paper, **.docx, IMRaD format, written in Albanian** (code and docs in English, D14). **30% of the course grade** (syllabus, D32), and the course fails without it.
 - Title: *Kontroll tolerant ndaj defekteve me detektim të bazuar në mësim makinerik: krahasim me kontrolluesin PID fiks* (D31).
 - Template: `TKP_SKIA_Projekt_RaportiTeknik_26171024_GazmendHalili.docx` (repo root); IEEE references, no figures, tables only (D31).
 - **Deadline: 2027-01-10, 23:59 Europe/Tirane.**
-- Possible presentation in week 14 of the course.
+- Presentation in week 14: the syllabus schedules "Prezantimi i punimeve nga studentët" (D32).
 - The paper is the student's own work. Claude helps with structure, clarity, checking and the code.
 
 ## Goals and steps
@@ -34,6 +34,7 @@ Status keys: `[x]` done, `[~]` in progress, `[ ]` not started.
 - [x] Final set: 15 papers in `literature/`, mapped in `LITERATURE.md`
 - [ ] Optional: 1 paper on ML detection plus controller switching on a process
 - [ ] Optional: the original source of the "PID loses 60% of its performance in 6 months" claim (Maxim 2019, their ref [48])
+- [x] Course materials: syllabus, 2 textbooks and the lecture slides (1–6, 8), mapped to paper sections in `LITERATURE.md` (D32). More lectures will follow.
 
 ### G2. Simulation and code
 - [x] Answer the setup questions (D9–D14)
@@ -63,8 +64,8 @@ Status keys: `[x]` done, `[~]` in progress, `[ ]` not started.
 - [ ] References: consistent style (IEEE), every one verified
 - [ ] Proofread and check figure and table numbering; submit before the deadline
 
-### G4. Presentation (week 14), optional
-- [ ] Slides from the paper figures (not yet confirmed as needed)
+### G4. Presentation (week 14)
+- [ ] Slides. The syllabus schedules student presentations in week 14 (D32). The D28 figures can be reused here.
 
 ## Timeline (from the brief)
 
@@ -87,8 +88,8 @@ Fallback if behind: F2 only, configs A and C, about 30 scenarios (D20). The lite
 Answered on 2026-12-17: Python setup (D9), defaults (D10), small A–D gap (D11), backup bank (D12), threshold signals (D13), spec band (D10), language (D14).
 
 1. ~~Git repo~~ **Done:** the student created the repo and made 5 commits (D19). `CLAUDE.md` and `docs/` aren't committed yet.
-2. ~~Grading rubric~~ **Answered:** no specific instructions; the format is the student's choice (D31).
-3. Slides for week 14: unknown, low priority.
+2. ~~Grading rubric~~ **Answered:** no specific instructions; the format is the student's choice (D31). The paper is 30% of the grade (D32).
+3. ~~Slides for week 14~~ **Answered:** the syllabus schedules presentations in week 14 (D32). Still to do, after the paper.
 4. Review the draft code in `ftc/` (D18). The student committed it, so it stays; a review of the content is still open.
 5. ~~D15 and D16~~ **Approved** (D20).
 6. ~~Run length~~ **Decided** (D21).

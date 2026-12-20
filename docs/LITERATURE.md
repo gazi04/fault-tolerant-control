@@ -36,6 +36,34 @@
 | 14 | Y. Peng, D. Vrančić, R. Hanus, "Anti-windup, bumpless, and conditioned transfer techniques for PID controllers," *IEEE Control Systems Magazine*, Aug. 1996. | `anti-windup-bumpless-conditioned-transfer-techniques-for-pid.pdf` | Anti-windup and bumpless transfer when switching controllers |
 | 15 | L. Sasse et al., "Overview of leakage scenarios in supervised machine learning," *Journal of Big Data*, 12:135, 2025. doi:10.1186/s40537-025-01193-8 | `overview-of-leakage-scenarios-in-supervised-ml.pdf` | Why train/test is split by scenario, not by window |
 
+## Course materials (D32)
+
+These are in `/home/gazi/Documents/master/kontrolla/`, outside the repo. Use them for general background only; specific claims need the papers above.
+
+**Textbooks (from the syllabus):**
+- K. J. Åström, R. M. Murray, *Feedback Systems: An Introduction for Scientists and Engineers*, 2nd ed. (v3.1.5), Princeton University Press, 2020. Use it for: feedback, the PI controller, anti-windup (Methods).
+- J. R. Raol, R. Ayyagari, *Control Systems: Classical, Modern, and AI-Based Approaches*, CRC Press, 2020. Use it for: the classical plus AI framing (Introduction).
+
+**Lecture slides** (R. Ramadani, Teoria e kontrollës dhe praktikës; file "Java N.pptx" = lecture/week N). The slides were read; the textbooks were not yet checked.
+
+| Paper section | Lecture, slide | Supports |
+|---|---|---|
+| Hyrje | L1 s.8–10; L2 s.11–12 | Closed loop, feedback, control error |
+| Hyrje | L1 s.12–14; L3 s.4–6 | AI and control as complementary fields |
+| Rishikimi / Diskutimi | **L4 s.15**, "Bashkëpunimi ndërmjet AI dhe kontrolluesve tradicionalë" | The broader claim: AI supports classical controllers |
+| Rishikimi | L4 s.17 | Anomaly detection |
+| Rishikimi | L8 s.3 | ML as a support tool for controllers |
+| Metodologjia | L6 s.4, 8, 12 | PID structure, PI controller, tuning |
+| Metodologjia | L5 s.7–8, 15 | Simulation steps; digital twin (the healthy-process model) |
+| Metodologjia | L5 s.17 | Verification and validation (the reproducibility checks, D29) |
+| Metodologjia | L8 s.8, 15 | Supervised learning; evaluating ML models |
+| Diskutimi | L6 s.16 | Limits of PID |
+| Diskutimi | **L8 s.17**, "Siguria e ML" | ML fails on conditions unlike its training data (the RF F1 drop beyond the training horizon, D27) |
+| Diskutimi | L8 s.16; L3 s.16 | Overfitting; AI challenges (data, interpretability) |
+| Diskutimi (limitations) | L5 s.18 | Every model simplifies reality |
+
+Lecture titles: L1 Hyrje · L2 Sistemet e kontrollit automatik dhe komponentët e tyre · L3 Inteligjenca artificiale në sistemet e kontrollit · L4 Kontrolli inteligjent dhe sistemet e bazuara në AI · L5 Modelimi dhe simulimi i sistemeve të kontrollit · L6 Kontrolluesit PID dhe aplikimet e tyre praktike · L8 Machine Learning në sistemet e kontrollit.
+
 ## Needed gap
 
 - **PI tuning method:** a citation for lambda/IMC tuning and the SIMC integral rule (Ti = min(tau, 4*lambda)), used in the draft code (D15). Not in the current 15 papers. The usual source is Skogestad's SIMC paper; the student sources it (D3).
