@@ -36,6 +36,42 @@
 | 14 | Y. Peng, D. Vrančić, R. Hanus, "Anti-windup, bumpless, and conditioned transfer techniques for PID controllers," *IEEE Control Systems Magazine*, Aug. 1996. | `anti-windup-bumpless-conditioned-transfer-techniques-for-pid.pdf` | Anti-windup and bumpless transfer when switching controllers |
 | 15 | L. Sasse et al., "Overview of leakage scenarios in supervised machine learning," *Journal of Big Data*, 12:135, 2025. doi:10.1186/s40537-025-01193-8 | `overview-of-leakage-scenarios-in-supervised-ml.pdf` | Why train/test is split by scenario, not by window |
 
+## Reference check (2026-12-19, D33)
+
+The citation details of all 15 papers were checked against their PDFs. The IEEE list is in the `.docx` (provisional numbers [1]–[21]).
+
+**Corrected or completed:**
+- Jiang 2005: pp. 161–174.
+- Dai & Gao 2013: pp. 2226–2238, doi:10.1109/TII.2013.2243743.
+- Zhang & Gao 2020: vol. 8, pp. 168802–168811.
+- Brásio 2014: vol. 53, pp. 15020–15040, doi:10.1021/ie501342y.
+- Peng 1996: pp. 48–57.
+- Dorgo 2021: doi:10.1016/j.psep.2020.10.024.
+- Aldrich 2010: IFAC Proc. Vol. 43, doi:10.3182/20100802-3-ZA-2014.00020.
+- Amin 2026: all 5 authors, issue 9.
+- Sasse 2025: 12 authors, so "et al." in IEEE.
+- MDPI issue numbers were read from the DOIs (e.g. ai6**12**0326 → no. 12).
+
+**Still to check on the publisher page (not shown in the PDFs):**
+- Peng 1996: vol. 16, no. 4 (from memory, not in the scanned PDF);
+- Aldrich 2010: pages 79–87 come from the PDF metadata, but the PDF has 8 pages (it could be 79–86), and the issue number is unknown;
+- the textbooks: Åström & Murray (the 2nd edition is often dated 2021; the syllabus says 2020, v3.1.5) and Raol & Ayyagari (publisher year). These are not in `literature/`.
+
+**Content checks (what each paper really says):**
+- **Maxim 2019:** the "60% performance loss after six months" claim is confirmed, but it is a secondary citation (their ref [48], apparently an Industry 4.0 book by Ustundag & Cevikcan, 2018). Write "Maxim et al. [n] report, citing …".
+  - Maxim does **not** say "PID is the most used controller in industry" in so many words; the abstract says "control is the backbone". For a "PID dominates industry" sentence, find that claim in Åström & Murray (or another source) before citing it. **Solved for now (D34):** 1.1 uses lecture L6 slide 2 [5], "një nga metodat më të përdorura në kontrollin automatik".
+- **Brásio 2014:** confirmed. "One of the main root causes for poor performance is control valve malfunctions", and "approximately 20%–30% of all process control loops have oscillations due to stiction".
+- **Zhang & Gao 2020:** confirmed. "This approach should go into effect as soon as the fault is detected without further diagnosis." The test bed has pumps and leak valves. This is the gap sentence for 1.3.
+- **Dai & Gao 2013:** confirmed. "In the early years, a primitive FDD was simply a limit checker of measurements."
+- **Fernández Mareco 2025:** confirmed. Limitations include "overreliance on simulations" (relevant to our own limits). Early AI methods "complemented classical PID", which supports 1.2.
+- **Jiang 2005:** confirmed. Passive vs. active vs. hybrid FTC.
+
+**Used so far in the `.docx` (chapter 1):**
+- 1.1: [1] Maxim, [2] Brásio, [3] Amin, [4] Åström & Murray (general control), [5] L6.
+- 1.2: [6] Fernández Mareco (188 articles; 45.2/36.2/18.6%; "complemented classical PID"; hybrid schemes), [8] Jiang (passive/active/hybrid; active FTCS "reacts … by properly reconfiguring"; "limited amount of reaction time"), [9] L4 s.2 and s.15.
+- [4] is cited only for the general statement about control; that is safe, but check the textbook if you want a page number.
+- [7] Raol & Ayyagari is not used (unverified).
+
 ## Course materials (D32)
 
 These are in `/home/gazi/Documents/master/kontrolla/`, outside the repo. Use them for general background only; specific claims need the papers above.

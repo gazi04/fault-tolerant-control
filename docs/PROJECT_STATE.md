@@ -1,7 +1,7 @@
 # Project State
 
 > Living status file. Read it at the start of every session, and update it at the end of any session that changes something.
-> Last updated: 2026-12-18
+> Last updated: 2026-12-19
 
 ## One-line purpose
 
@@ -44,7 +44,7 @@ Status keys: `[x]` done, `[~]` in progress, `[ ]` not started.
 - [x] Experiment design approved: SIMC tuning; switch on F2, alarm only on F1 (D20)
 - [x] Run length decided: 600 s training, 900 s testing (D21). Config not yet changed.
 - [x] **Step 7, scenario lists** (`uv run python -m ftc.scenarios`): 240 practice games (600 s) and 100 test games (900 s) in `ftc/data/` (D22)
-- [x] **Step 8, features** (`uv run python -m ftc.features`): 7 clues per 10 s window, every 1 s (D23)
+- [x] **Step 8, features** (`features.py`, a library since its demo was removed in D30): 7 clues per 10 s window, every 1 s (D23)
 - [x] **Step 9, practice data** (`uv run python -m ftc.generate_data`): 141,840 labeled windows from 240 games (D24)
 - [x] **Step 10, the watchmen** (`uv run python -m ftc.train_detector`): threshold alarm B and Random Forest C trained and cross-validated by game (D25). **Window level: B ≈ C (99.1% vs. 99.2%).**
 - [x] **Step 11, watchmen in the loop** (`uv run python -m ftc.debounce`; the demo `loop_demo` was removed later, D30): configs B and C run in `simulate.run`; debounce N = 6 answers (6 s) chosen on practice data; swap on F2, alarm on F1 (D26)
@@ -54,15 +54,17 @@ Status keys: `[x]` done, `[~]` in progress, `[ ]` not started.
 ### G3. Paper (.docx, IMRaD; format in D31)
 - [x] Format decided: Albanian headings, separate literature review, IEEE, no figures (D31)
 - [x] Title chosen (D31)
-- [ ] Read the 15 papers; take notes per paper (system, method, result, limitation)
+- [ ] Read the 15 papers; take notes per paper (system, method, result, limitation). The student has only read the abstracts so far; Claude helps later.
 - [ ] Fix the template: Albanian headings, numbering (doubled "4"), remove the sample figure and table and "Lista e figurave", fill in the title. Only when the student says so (D31).
-- [ ] Introduction, including background, literature review and gap (planned by Dec 24)
-- [ ] Methods (after G2 is stable)
-- [ ] Results (numbers only from `results/`)
-- [ ] Discussion: thesis supported or not, trade-offs, limitations, future work
-- [ ] Abstract (write it last)
-- [ ] References: consistent style (IEEE), every one verified
-- [ ] Proofread and check figure and table numbering; submit before the deadline
+- [~] 1 Hyrje (Introduction, D34): headings, lead-in, **1.1 and 1.2 drafted by Claude and in the `.docx`** (the student rewrites them in their own words). Still to do: 1.3, 1.4, 1.5.
+- [ ] 2 Rishikimi i literaturës (literature review)
+- [ ] 3 Metodologjia (Methods)
+- [ ] 4 Rezultatet (Results, tables only; numbers only from `results/`)
+- [ ] 5 Diskutimi (Discussion: thesis supported or not, trade-offs, limitations)
+- [ ] 6 Përfundimi (Conclusion and future work)
+- [ ] Abstrakti (write it last)
+- [~] Referencat: IEEE list of 21 entries in the `.docx`, details checked against the PDFs (D33). **Numbers are provisional**; renumber after writing. A few details are still open (`LITERATURE.md`, "Reference check").
+- [ ] Proofread and check the table numbering; submit before the deadline
 
 ### G4. Presentation (week 14)
 - [ ] Slides. The syllabus schedules student presentations in week 14 (D32). The D28 figures can be reused here.
@@ -104,14 +106,24 @@ Answered on 2026-12-17: Python setup (D9), defaults (D10), small A–D gap (D11)
 ## Next action
 
 **Waiting for the student. Nothing starts without a go-ahead (D17).**
-1. ~~Decide D15, D16 and run length~~ done (D20, D21).
-2. **The simulator (G2) is complete** (steps 1–13, D22–D28). Next is the **paper (G3)**: read the papers, then Introduction, Methods, Results (use the figures and tables from D28), Discussion. Wait for the student's go-ahead.
-   - The student should check the Albanian terms in the figures and tables (D28).
-   - Key results (D27): reconfiguration helps on F2 (−29%); the simple alarm is as good as the AI; the AI fails outside its training range (late F1 windows).
-3. In parallel, the student reads the papers and drafts the Introduction (G3).
+1. The simulator (G2) is complete (steps 1–13, D22–D30).
+2. **The paper (G3) has started.** Format and title are decided (D31); course materials are mapped (D32). Suggested writing order:
+   1. Metodologjia: the facts are all known from the code.
+   2. Rezultatet: tables only.
+   3. Rishikimi i literaturës, after reading.
+   4. Hyrje.
+   5. Diskutimi and Përfundimi.
+   6. Abstrakti.
+   - Key results (D27): reconfiguration helps on F2 (−29%); the simple alarm is as good as the AI; the AI fails outside its training range (late F1 windows). This last point matches lecture 8, slide 17 ("Siguria e ML").
+3. In parallel, the student reads the 15 papers. Claude helps with the literature review later, when asked.
+4. Chapter 1 (D34): the lead-in, 1.1 and 1.2 are in the `.docx`. **Next: 1.3 Problemi kërkimor** (plan → approval → draft → `.docx`), then 1.4 and 1.5.
+5. Still missing: a source for the SIMC tuning method (Skogestad), needed for Metodologjia. Optional: a stronger source for "PID dominates industry" (D34 uses the softer claim from L6).
 
 ## Session log
 
+- **2026-12-19 (3):** Subchapters 1.1 and 1.2 planned, drafted and written into the `.docx`; all quotes checked against the PDFs and slides. Way of writing and chapter 1 rules recorded (D34).
+- **2026-12-19 (2):** Chapter 1 structure agreed. The 5 subchapter headings and the lead-in paragraph were written into the `.docx`. The literature was checked against the PDFs, and an IEEE list of 21 references was written into the `.docx` (D33).
+- **2026-12-19:** The student committed step 13 and the D30 code cleanup in 6 grouped commits. The report template and the course materials (syllabus, lectures 1–6 and 8) were read. Paper format and title decided (D31); course materials mapped as sources (D32).
 - **2026-12-18 (7):** Unneeded items removed with the student's approval (D30). The pipeline was rerun, and every remaining output is byte-identical.
 - **2026-12-18 (6):** Simulator verified: a clean rebuild is byte-identical (56 files), and the independent physics/control checks pass. A necessity audit lists removal candidates (D29). Nothing removed.
 - **2026-12-18 (5):** Step 13 (paper figures and tables) planned in 3 review rounds, built and verified (D28). Not committed yet.

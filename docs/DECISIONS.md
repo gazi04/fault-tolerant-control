@@ -343,3 +343,30 @@ Results from `ftc/results/feasibility_summary.csv` (SIMC, 5 seeds, fault at 200 
   - the main textbooks are Åström & Murray (2020) and Raol & Ayyagari (2020).
 - **Why:** the student supplied them. Citing the professor's own material ties the paper to the course. The slides support general background only; specific claims still need the papers in `literature/`.
 - **IEEE format for a lecture:** `R. Ramadani, "<lecture title>," lecture slides, Teoria e kontrollës dhe praktikës, Univ. "Kadri Zeka", Gjilan, 2026.`
+
+## D33. Reference list: typed by hand, IEEE, provisional order (2026-12-19)
+- **Decision:** the reference list is typed into the `.docx` (option b), not kept in Word's source manager. Word's automatic bibliography only lists sources that are already cited, so it would stay empty for now.
+- **Order:** IEEE numbers by first citation in the text. The 21 entries are numbered in the planned order of first use (chapter 1 → 2 → 3), following the chapter 1 structure and `LITERATURE.md`. **The numbers are provisional:** renumber after the text is written, and remove any entry that ends up uncited.
+- **Contents:** the 15 papers, the 2 syllabus textbooks, and 4 lectures (L4, L5, L6, L8). Lectures L1–L3 were left out (general background only); add them if the text cites them.
+- **Verification:** each paper's details were taken from its PDF (first page, running headers, page numbers, DOI). The details the PDFs don't show are listed in `LITERATURE.md` under "Reference check".
+
+## D34. Chapter 1 (Hyrje): structure and way of writing (2026-12-19)
+- **Structure** (agreed after two review rounds):
+  - lead-in paragraph;
+  - 1.1 Kontrolluesit PID dhe defektet në proceset industriale;
+  - 1.2 Inteligjenca artificiale në kontroll: zëvendësim apo mbikëqyrje?;
+  - 1.3 Problemi kërkimor;
+  - 1.4 Qëllimi, hipoteza dhe pyetjet kërkimore;
+  - 1.5 Struktura e punimit.
+- **What was left out of chapter 1:**
+  - there is no separate "contribution and scope" subchapter (the student's call): contribution and scope become 1–2 sentences each at the end of 1.4, and the limitations go to Diskutimi;
+  - the gap is only named briefly in 1.3; the full argument goes at the end of chapter 2.
+- **Order:** subchapters are written in order (the student's call), not out of order.
+- **Way of writing:** at the student's request, Claude writes a draft per subchapter (plan → approval → draft → `.docx`), and the student rewrites it in their own words. This deviates from the default rule "don't ghost-write the argument", by the student's explicit choice. For the argument-heavy parts (1.3, Diskutimi), the student should still bring in their own view.
+- **Source rules:**
+  - every claim is checked against the PDF or slide before it goes into a draft;
+  - interpretation is marked as interpretation;
+  - claims are kept consistent with our own results. For example, 1.1 says a fixed PID "mund të mos jetë më i përshtatshëm" (may no longer be suitable), not "fails", because of D16.
+- **"PID is the most used" claim:** softened to "një nga metodat më të përdorura" (one of the most used methods), cited to L6 slide 2 [5]. The professor's lecture says exactly that. A stronger, quantified claim needs a new source found by the student (the textbook [4] or an industrial survey).
+- **Albanian style:** decimal comma (45,2%) in the text; the tables should match.
+- **Raol & Ayyagari [7]:** not used, because the book isn't available to check. It will be removed at renumbering unless it gets cited.
