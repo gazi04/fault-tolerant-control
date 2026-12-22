@@ -15,11 +15,11 @@ A master's seminar project for the course "Control Theory and Practice" (Teoria 
 |---|---|
 | `docs/PROJECT_STATE.md` | Current status, goals and steps (checklists), open questions, known risk, next action, session log |
 | `docs/DECISIONS.md` | Append-only decision log with reasons |
-| `docs/LITERATURE.md` | The 15 papers in `literature/`, their citations, and the claim each supports |
+| `docs/LITERATURE.md` | The 15 papers and the Åström & Murray textbook in `literature/`, their citations, and the claim each supports |
 | `docs/RESULTS.md` | Write-up of the test-set experiment (step 12): tables, statistics, findings, limitations |
 | `docs/Control_Theory_Seminar_Project_Brief.md` | Original planning brief: simulation design, metrics, configs A/B/C/D, planned code layout |
 
-The paper itself is `TKP_SKIA_Projekt_RaportiTeknik_26171024_GazmendHalili.docx` (repo root). Format and title are in D31: Albanian headings, a separate literature review, IEEE references, **no figures (tables only)**. Edit it only when the student says so. Course materials (syllabus, lecture slides) are in `/home/gazi/Documents/master/kontrolla/` (D32).
+The paper itself is `TKP_SKIA_Projekt_RaportiTeknik_26171024_GazmendHalili.docx` (repo root). The title is in D50 and the format in D31: Albanian headings, a separate literature review, **APA 7 references** (D45, replaces D31's IEEE), **no figures (tables only)**. Edit it only when the student says so. Course materials (syllabus, lecture slides) are in `/home/gazi/Documents/master/kontrolla/` (D32).
 
 ## How we work (D17): mandatory
 

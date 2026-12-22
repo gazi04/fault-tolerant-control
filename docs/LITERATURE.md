@@ -1,6 +1,6 @@
 # Literature Map
 
-> The 15 papers in `literature/`, chosen by the student (see `DECISIONS.md`, D3–D5). Citation details were taken from the PDFs. Before final citing, confirm each one against the publisher page (DOI, pages, volume).
+> The 15 papers in `literature/`, plus the Åström & Murray textbook (`feedback-system-second-edition.pdf`, see "Course materials"), chosen by the student (see `DECISIONS.md`, D3–D5). Citation details were taken from the PDFs. Before final citing, confirm each one against the publisher page (DOI, pages, volume).
 > Only the abstracts and key passages have been screened so far; the student still has to read them in full.
 
 ## By paper section
@@ -49,28 +49,48 @@
 
 ## Reference check (2026-12-19, D33)
 
-The citation details of all 15 papers were checked against their PDFs. The IEEE list is in the `.docx` (provisional numbers [1]–[21]).
+The citation details of all 15 papers were checked against their PDFs. The reference list in the `.docx` is **APA 7** since D45 (was IEEE [1]–[20]). The [n] numbers in this file are kept only as short internal labels; the key to APA names is in D45.
 
 **Corrected or completed:**
 - Jiang 2005: pp. 161–174.
 - Dai & Gao 2013: pp. 2226–2238, doi:10.1109/TII.2013.2243743.
 - Zhang & Gao 2020: vol. 8, pp. 168802–168811.
-- Brásio 2014: vol. 53, pp. 15020–15040, doi:10.1021/ie501342y.
-- Peng 1996: pp. 48–57.
+- Brásio 2014: vol. 53, no. 39, pp. 15020–15040, doi:10.1021/ie501342y.
+- Peng 1996: vol. 16, no. 4, pp. 48–57, doi:10.1109/37.526915 (Crossref).
+- Adnan 2011: vol. 21, no. 9 (Crossref).
+- Khan 2025: vol. 58, no. 11, Art. no. 362 (Crossref).
 - Dorgo 2021: doi:10.1016/j.psep.2020.10.024.
-- Aldrich 2010: IFAC Proc. Vol. 43, doi:10.3182/20100802-3-ZA-2014.00020.
-- Amin 2026: all 5 authors, issue 9.
-- Sasse 2025: 12 authors, so "et al." in IEEE.
+- Aldrich 2010: IFAC Proc. Vol. 43, no. 9, pp. 79–86 (Crossref; the PDF metadata wrongly says 79–87), doi:10.3182/20100802-3-ZA-2014.00020.
+- Amin 2026: all 5 authors; vol. 8, issue 9, Art. no. e71067 (Crossref; the Wiley download stamp in the PDF also shows "2026, 9"). An earlier note here said that no source showed the issue; that was wrong (D49).
+- Sasse 2025: 12 authors; APA 7 lists all of them (up to 20) in the reference list, "Sasse et al." in the text.
 - MDPI issue numbers were read from the DOIs (e.g. ai6**12**0326 → no. 12).
 
+**Citation audit (2026-12-21, D46; fixes 1–3 applied in D47).** All 91 cited sentences in chapters 1–2 checked against the sources; the 81 page references are unchanged by the APA conversion; all 13 DOIs match the PDFs.
+- **Secondary citations** (APA: name the original, "si citohet në" / "të cituar nga" the source we read; the original does not go in the reference list):
+  - 1.1, 97% survey: Desborough & Miller (2002), cited in Åström & Murray (2020, p. 11-1) as [DM02a];
+  - 1.1, "60% after six months": Bauer et al. (2016), cited in Maxim et al. (2019, p. 6) as [48];
+  - 2.3, Milford Haven (275 alarms): Luo, Liu, Noda & Nishitani (2007), *J. Chem. Eng. Japan*, 40(9), 765–772, cited in Adnan et al. (2011, p. 1318) as [1].
+- **Pages for the unpaged citations** (verified): Maxim p. 1 ("control is the backbone of all process elements"), p. 6 (60%; performance monitoring "essential"); Brásio p. 15020 ("One of the main root causes for poor performance is control valve malfunctions"), p. 15026 ("Approximately 20%−30% … oscillations due to stiction"); Amin p. 1 (abstract: FTC "improves the system's reliability, safety, and uninterrupted operation"); Fernández Mareco p. 1 (188 articles; 36.2/45.2/18.6%), p. 2 ("complemented classical PID"), p. 11 (hybrid schemes: "improved accuracy, adaptability, and robustness"); Dai & Gao p. 2226 (model-based methods after limit checking); L6 slide 2 (PID "një nga metodat më të përdorura", used in industrial processes, reduce the error between desired and actual value); L4 slides 2 and 15.
+- **PDF page → journal page:** Brásio PDF 1 = p. 15020; Zhang & Gao PDF 1 = p. 168802 (so 168807 = PDF 6, 168808 = PDF 7, 168809 = PDF 8, 168810 = PDF 9); Åström & Murray PDF 15 = p. 1-3, PDF 32 = p. 1-20, PDF 375 = p. 11-1.
+- **Wording:** 1.1 "zbatohet gjerësisht në proceset industriale": L6 slide 2 does not say "widely", so Åström & Murray (2020, p. 1-20) was added as support (**settled, D47**).
+
+**Second citation audit (2026-12-22, D49).** Every citation in chapters 1–2 compared again with its cited page, and the reference details with Crossref. It corrected errors that the first audit missed (Leite p. 4, the Zhang & Gao fault list and interval, the Dai & Gao cause, several pages and issue numbers); all are fixed in the `.docx`.
+
+**Removed from the `.docx` reference list because not yet cited (D48).** Re-add the exact entry when the text cites it (alphabetical place in brackets):
+- (after Dai & Gao) Domínguez, C., & Urrea, C. (2025). Intelligent fault-tolerant control of delta robots: A hybrid optimization approach for enhanced trajectory tracking. *Sensors, 25*(6), Article 1940. https://doi.org/10.3390/s25061940 — planned for 2.5.
+- (after Ramadani 2026b) Ramadani, R. (2026c). *Machine Learning në sistemet e kontrollit* [Lecture slides]. Teoria e Kontrollës dhe praktikës, Fakulteti i Shkencave Kompjuterike, Universiteti “Kadri Zeka”, Gjilan, Kosovë. — L8, for Metodologjia/Diskutimi.
+- (after 2026c) Ramadani, R. (2026d). *Modelimi dhe simulimi i sistemeve të kontrollit* [Lecture slides]. (same publisher details) — L5, for Metodologjia.
+- (after Ramadani) Sasse, L., Nicolaisen-Sobesky, E., Dukart, J., Eickhoff, S. B., Götz, M., Hamdan, S., Komeyer, V., Kulkarni, A., Lahnakoski, J. M., Love, B. C., Raimondo, F., & Patil, K. R. (2025). Overview of leakage scenarios in supervised machine learning. *Journal of Big Data, 12*, Article 135. https://doi.org/10.1186/s40537-025-01193-8 — planned for Metodologjia.
+- Lecture letters: 2026a = L4 and 2026b = L6 stay as they are; L8 and L5 sort after them ("Machine…", "Modelimi…"), so they get c and d when added. If only one of them is cited, it becomes 2026c.
+
 **Still to check on the publisher page (not shown in the PDFs):**
-- Peng 1996: vol. 16, no. 4 (from memory, not in the scanned PDF);
-- Aldrich 2010: pages 79–87 come from the PDF metadata, but the PDF has 8 pages (it could be 79–86), and the issue number is unknown;
-- the textbooks: Åström & Murray (the 2nd edition is often dated 2021; the syllabus says 2020, v3.1.5) and Raol & Ayyagari (publisher year). These are not in `literature/`.
+- Peng 1996 and Aldrich 2010: **settled (2026-12-22, D49)** with Crossref, see above.
+- **Åström & Murray: settled (2026-12-20, D36).** The PDF in `literature/` (`feedback-system-second-edition.pdf`) is the **2nd edition, v3.1.5 (2020-07-24)** (title page), the same edition that [4] and the syllabus cite. The electronic edition has no copyright page; "Princeton, NJ" is the press's address, as printed in the 1st edition. The 1st edition was checked first and then moved to the Trash. Page numbers below are 2nd-edition pages (chapter-page style, e.g. 1-3).
 
 **Content checks (what each paper really says):**
-- **Maxim 2019:** the "60% performance loss after six months" claim is confirmed, but it is a secondary citation (their ref [48], apparently an Industry 4.0 book by Ustundag & Cevikcan, 2018). Write "Maxim et al. [n] report, citing …".
+- **Maxim 2019:** the "60% performance loss after six months" claim is confirmed, but it is a secondary citation (their ref [48], Sec. 5, p. 6: M. Bauer, A. Horch, L. Xie, M. Jelali, N. Thornhill, "The current state of control loop performance monitoring—A survey of application in industry," *J. Process Control*, vol. 38, pp. 1–10, 2016; corrected 2026-12-20, an earlier note wrongly named Ustundag & Cevikcan, which is their ref [34]). Maxim says performance monitoring is "essential", not "continuous". Write "Maxim et al. [n] report, citing …".
   - Maxim does **not** say "PID is the most used controller in industry" in so many words; the abstract says "control is the backbone". For a "PID dominates industry" sentence, find that claim in Åström & Murray (or another source) before citing it. **Solved for now (D34):** 1.1 uses lecture L6 slide 2 [5], "një nga metodat më të përdorura në kontrollin automatik".
+  - **Stronger source found (2026-12-20):** Åström & Murray (2nd ed.), Sec. 1.6, p. 1-20: "More than 95% of all industrial control problems are solved by PID control, although many of these controllers are actually proportional-integral (PI) controllers because derivative action is often not included [DM02a]." It is a secondary citation (their [DM02a], Desborough & Miller 2002). Ch. 11 opening, p. 11-1: PID "is by far the most common way of using feedback in engineering systems". The same page quotes Desborough & Miller: "Based on a survey of over eleven thousand controllers in the refining, chemicals and pulp and paper industries, 97% of regulatory controllers utilize a PID feedback control algorithm" (process industry, close to our case). The PI remark also supports our PI choice in Metodologjia.
 - **Brásio 2014:** confirmed. "One of the main root causes for poor performance is control valve malfunctions", and "approximately 20%–30% of all process control loops have oscillations due to stiction".
 - **Zhang & Gao 2020:** confirmed. "This approach should go into effect as soon as the fault is detected without further diagnosis." The test bed has pumps and leak valves. This is the gap sentence for 1.3.
 - **Dai & Gao 2013:** confirmed. "In the early years, a primitive FDD was simply a limit checker of measurements."
@@ -78,14 +98,17 @@ The citation details of all 15 papers were checked against their PDFs. The IEEE 
 - **Jiang 2005:** confirmed. Passive vs. active vs. hybrid FTC.
 
 **Used so far in the `.docx` (chapter 1):**
-- 1.1: [1] Maxim, [2] Brásio, [3] Amin, [4] Åström & Murray (general control), [5] L6.
-- 1.2: [6] Fernández Mareco (188 articles; 45.2/36.2/18.6%; "complemented classical PID"; hybrid schemes), [8] Jiang (passive/active/hybrid; active FTCS "reacts … by properly reconfiguring"; "limited amount of reaction time"), [9] L4 s.2 and s.15.
+- 1.1: [1] Maxim, [2] Brásio, [3] Amin, [4] Åström & Murray (pp. 1-3–1-4 general control; p. 11-1 the 97% survey; p. 1-20 mostly PI; D37), [5] L6.
+- 1.2: [6] Fernández Mareco (188 articles; 45.2/36.2/18.6%; "complemented classical PID"; hybrid schemes), [7] Jiang (passive/active/hybrid; active FTCS "reacts … by properly reconfiguring"; "limited amount of reaction time"), [8] L4 s.2 and s.15. All 1.1 and 1.2 citations and entries [1]–[8] verified against the sources on 2026-12-20 (Fernández Mareco pp. 1, 2, 11; Jiang p. 163).
+- 1.3: [7] Jiang p. 163 (limited reaction time); [9] Zhang & Gao (p. 168807 PID replaced by an RL FTC on a fault; pp. 168808–168809 pump output deviation (+12 l/min) and a leak through valve LV2, not a clog; also a stuck pump at 60% and 30% opening; p. 168810 "as soon as the fault is detected", "the transient process has been omitted": this is the time from fault **detection** to control action, not from fault onset, D49); [10] Dai & Gao p. 2226 ("limit checker"; simple threshold checking "becomes invalid as the system complexity increases"; only the model-based methods were proposed for this reason, D49); [15] Adnan p. 1318 (delay-timers: fewer false alarms, more detection delay).
+- 1.4: [7, p. 163] Jiang (active FTC), [4, p. 1-20] (many PID controllers are really PI). No other sources (D38, verified D39).
 - 2.1: [13] Khan pp. 6, 8, 18, 20 (a review of industrial robots); [7] Jiang pp. 163, 166, 167; [3] Amin pp. 2, 8, 9 (D41).
 - 2.2: [11] Leite pp. 4, 5, 6, 22, 23; [10] Dai & Gao pp. 2226, 2227, 2227–2228, 2228, 2234, 2234–2235, 2235; [14] Aldrich & Auret pp. 79, 80, 85; [16] Dorgo pp. 312, 314 (D42).
 - 2.3: [15] Adnan pp. 1318, 1318–1319, 1319, 1320, 1322; [16] Dorgo pp. 312, 321; [7] Jiang p. 171 (D43).
 - 2.4: [17] Peng pp. 48, 50, 51, 52, 56 (scanned PDF, OCR text: check quotes on the page images); [4] Åström & Murray pp. 11-15, 11-16, 13-27; [7] Jiang p. 166 (D44).
-- [4] is cited only for the general statement about control; that is safe, but check the textbook if you want a page number.
-- [7] Raol & Ayyagari is not used (unverified).
+- The Jiang citations in chapter 1 (1.2, 1.3, 1.4) use p. 163, except the passive/active/hybrid sentence in 1.2, which uses pp. 161, 163 (D49).
+- [4] is cited only for the general statement about control. Checked in the 2nd edition, Sec. 1.1, p. 1-3: "feedback allows a system to be insensitive both to external disturbances and to variations in its individual elements".
+- Raol & Ayyagari was removed from the list (D35): never cited, never checked.
 
 ## Course materials (D32)
 
@@ -93,9 +116,10 @@ These are in `/home/gazi/Documents/master/kontrolla/`, outside the repo. Use the
 
 **Textbooks (from the syllabus):**
 - K. J. Åström, R. M. Murray, *Feedback Systems: An Introduction for Scientists and Engineers*, 2nd ed. (v3.1.5), Princeton University Press, 2020. Use it for: feedback, the PI controller, anti-windup (Methods).
-- J. R. Raol, R. Ayyagari, *Control Systems: Classical, Modern, and AI-Based Approaches*, CRC Press, 2020. Use it for: the classical plus AI framing (Introduction).
+  - **In `literature/` as `feedback-system-second-edition.pdf`** (2nd ed., v3.1.5, 2020-07-24; 573 pages). Useful places: Sec. 1.1 p. 1-3 (feedback and disturbances); Sec. 1.6 p. 1-20 (PID, ">95%", mostly PI); Ch. 11 p. 11-1 (PID most common; the 97% survey quote); Sec. 11.3 p. 11-11 (PID tuning); Sec. 11.4 p. 11-15 (integral windup); Sec. 11.5 p. 11-19 (implementation).
+- J. R. Raol, R. Ayyagari, *Control Systems: Classical, Modern, and AI-Based Approaches*, CRC Press, 2020. **Not used in the paper (D35):** removed from the reference list because the book is not available to check.
 
-**Lecture slides** (R. Ramadani, Teoria e kontrollës dhe praktikës; file "Java N.pptx" = lecture/week N). The slides were read; the textbooks were not yet checked.
+**Lecture slides** (R. Ramadani, Teoria e kontrollës dhe praktikës; file "Java N.pptx" = lecture/week N). The slides were read. Of the textbooks, only Åström & Murray (2nd ed.) has been checked.
 
 | Paper section | Lecture, slide | Supports |
 |---|---|---|
@@ -122,4 +146,5 @@ Lecture titles: L1 Hyrje · L2 Sistemet e kontrollit automatik dhe komponentët 
 ## Optional gaps (search only if a draft sentence needs it)
 
 - One paper on ML detection plus controller switching on a process plant.
-- The original source of the "60% performance loss in 6 months" claim (Maxim 2019, ref [48]).
+- The original source of the "60% performance loss in 6 months" claim (Maxim 2019, ref [48] = Bauer et al., *J. Process Control*, 2016).
+- The original source of the ">95% of industrial control problems are solved by PID" claim (Åström & Murray, their [DM02a]: Desborough & Miller, 2002), if the paper uses that number.

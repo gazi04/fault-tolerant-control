@@ -371,6 +371,38 @@ Results from `ftc/results/feasibility_summary.csv` (SIMC, 5 seeds, fault at 200 
 - **Albanian style:** decimal comma (45,2%) in the text; the tables should match.
 - **Raol & Ayyagari [7]:** not used, because the book isn't available to check. It will be removed at renumbering unless it gets cited.
 
+## D35. Raol & Ayyagari removed from the references (2026-12-20)
+- **Decision (the student's call):** the syllabus textbook J. R. Raol, R. Ayyagari, *Control Systems: Classical, Modern, and AI-Based Approaches* (old [7]) is removed from the `.docx` reference list.
+- **Why:** the text never cites it, and the book is not available to check (D34). IEEE lists only cited sources.
+- **Renumbered:** old [8]–[21] became [7]–[20], in the list and in the text (1.2: Jiang [8] → [7], L4 [9] → [8]). This updates the provisional order of D33; the final renumbering after writing still applies.
+
+## D36. Åström & Murray: cite the 2nd edition (2026-12-20)
+- **Decision (the student's call):** cite the 2nd edition (v3.1.5, 2020), as reference [4] and the syllabus already do. The student found it and put it in `literature/feedback-system-second-edition.pdf`. The 1st edition (2008), added earlier the same day, was moved to the system Trash.
+- **Why:** it is the edition the course names, so [4] stays as it is in the `.docx`.
+- **Checked in the 2nd edition:** p. 1-3 supports the general statement in 1.1; p. 1-20 has the ">95% … PID, mostly PI" claim; p. 11-1 has "by far the most common" and the 97% survey quote. Details in `LITERATURE.md`.
+
+## D37. Chapter 1.1 revised from the Åström & Murray book (2026-12-20)
+- **Decision (the student's request):** revise the text that cites [4] to match the book (2nd ed.). Only the first paragraph of 1.1 changed; 1.2–1.5 don't use the book.
+- **Changes:**
+  - Sentence 1 now follows pp. 1-3–1-4: the output is kept near the reference value despite "external disturbances" and "variations in its individual elements" (it used to say "changes in working conditions"). Cited as `[4, pp. 1-3–1-4], [5]`.
+  - Two new sentences after the L6 claim: the Desborough & Miller survey quoted on p. 11-1 (over 11,000 controllers in refining, chemicals and pulp and paper; 97% of regulatory controllers use PID), marked as cited by Åström & Murray; and p. 1-20, many of them are really PI because the derivative action is often left out.
+- **This updates D34:** the "PID is the most used" claim now has the quantified source D34 asked for. The L6 sentence [5] stays.
+- **Kept for later:** p. 11-15 (integral windup) and p. 11-19 (implementation) for Metodologjia; Sec. 13.4, p. 13-27: with gain scheduling, "switches between the controllers do not create undesirable transients (often referred to as the bumpless transfer problem)", which supports our bumpless switch.
+
+## D38. Chapter 1.4: goal, hypothesis, research questions (2026-12-21)
+- **Decision (the student approved the plan and the recommended choices):**
+  - **One hypothesis, stated generally** (the thesis as planned in the brief), not narrowed to the pump fault (F2). The test set has already been used (D27); narrowing it now would fit the hypothesis to the results (HARKing). Results and Diskutimi report honestly that it holds for F2 and not for F1. No formal H0/H1 pair.
+  - **Metrics named in the hypothesis:** time out of the band, IAE, recovery time (time from fault onset until the level is back in band for good, as in `metrics.py`). The text says the hypothesis and metrics were set before the final test experiment.
+  - **The threshold alarm (B) is named in 1.4** because RQ2 depends on it; the oracle (D) is left for Metodologjia.
+  - **Research questions as a numbered list, abbreviated "PK1–PK4"** (pyetje kërkimore), translated from RQ1–RQ4 in the brief. Later chapters refer to them by these labels.
+  - **Contribution and scope** are the closing paragraph (D34). Scope says that by design only the pump fault switches to the backup PI and the valve fault only raises an alarm (D20, decided before the test runs). SIMC is not named yet, because its source (Skogestad) is still missing.
+- **Citations:** [7] Jiang for "active FTC"; [4, p. 1-20] for "many PID controllers are really PI". No result numbers in 1.4; "100 test scenarios" is a design number (D22).
+
+## D39. Subchapter 1.5 removed (2026-12-21)
+- **Decision (the student's call):** chapter 1 has no "1.5 Struktura e punimit". The heading and its table-of-contents line were removed from the `.docx`, and the lead-in's last sentence now ends "…me qëllimin, hipotezën dhe pyetjet kërkimore." Chapter 1 ends with 1.4 (its contribution-and-scope paragraph closes the chapter).
+- **Why:** the paper is short and follows the standard IMRaD order; the table of contents already shows the structure. The section held no argument and no sources. This changes the chapter 1 structure of D34.
+- **Citation check of 1.4 (same day):** [7] Jiang, p. 163: "an active FTCS reacts to the system component failures actively by properly reconfiguring its control actions", relying on "a real-time fault detection/diagnosis scheme". [4] Åström & Murray, p. 1-20: "many of these controllers are actually proportional-integral (PI) controllers because derivative action is often not included". Both support the 1.4 sentences.
+
 ## D40. Chapter 2 (Rishikimi i literaturës): structure (2026-12-21)
 - **Decision (the student approved Claude's proposal):** the chapter heading becomes "2 Rishikimi i literaturës" (was the template's English "2 Literature review"), with six subchapters:
   - 2.1 Kontrolli tolerant ndaj defekteve: Jiang [7], Amin [3], Khan [13];
@@ -416,3 +448,55 @@ Results from `ftc/results/feasibility_summary.csv` (SIMC, 5 seeds, fault at 200 
   3. Bumpless transfer does not guarantee good tracking; conditioned transfer (Peng pp. 52, 56). **(a) Said openly:** our PI uses back-calculation anti-windup (`controllers.py`, Tt = 0.5·Ti in `config.yaml`) and bumpless initialization at the switch (`simulate.py`: `backup.initialize(u_applied=u_prev, …)`), i.e. classic bumpless transfer, not conditioned transfer; so the switch is judged by time out of spec and IAE. Conditioned transfer is a candidate for "future work" in Diskutimi.
 - **(b) Peng PDF is a 1996 scan** (Acrobat Capture OCR): the student checks the quoted passages on the page images. Vol. 16, no. 4 is still unverified on the publisher page.
 - **Page mapping:** Peng PDF 1 = p. 48; Åström & Murray chapter-page numbers as printed.
+
+## D45. References changed from IEEE to APA 7 (2026-12-21)
+- **Decision (the student's request, "Change the IEEE reference to APA"):** the paper uses **APA 7th edition**. This replaces the "References: IEEE" part of D31 and makes D33's IEEE renumbering unnecessary.
+- **In-text form (defaults chosen by Claude, matching the existing text):**
+  - parenthetical `(Jiang, 2005, p. 163)`; several sources sorted A–Z and joined with ";", e.g. `(Jiang, 2005, p. 167; Khan et al., 2025, p. 8)`;
+  - narrative `Jiang (2005, p. 163)` when the name comes right before; if the name appears earlier in the same sentence, it gets the year and the citation at the end becomes `(p. x)`, e.g. `Dai dhe Gao (2013) vërejnë … (p. 2226)`;
+  - two authors: "&" in parentheses, "dhe" in the running Albanian text; three or more: "et al." from the first citation; page labels stay "p."/"pp." (chapter pages of Åström & Murray as printed, e.g. p. 11-15).
+- **Reference list:** alphabetical (Å sorted as A), hanging indent 0.5", journal + volume and book/lecture titles in italics, DOIs as https://doi.org/… . Sasse et al. now lists all 12 authors (APA 7 lists up to 20). Lectures: `Ramadani, R. (2026a–d). *Title* [Lecture slides]. …`, letters by title A–Z: 2026a = L4 (Kontrolli inteligjent…), 2026b = L6 (Kontrolluesit PID…), 2026c = L8 (Machine Learning…), 2026d = L5 (Modelimi…).
+- **Key from the old numbers:** [1] Maxim et al. 2019 · [2] Brásio et al. 2014 · [3] Amin et al. 2026 · [4] Åström & Murray 2020 · [5] Ramadani 2026b · [6] Fernández Mareco & Pinto-Roa 2025 · [7] Jiang 2005 · [8] Ramadani 2026a · [9] Zhang & Gao 2020 · [10] Dai & Gao 2013 · [11] Leite et al. 2025 · [12] Domínguez & Urrea 2025 · [13] Khan et al. 2025 · [14] Aldrich & Auret 2010 · [15] Adnan et al. 2011 · [16] Dorgo et al. 2021 · [17] Peng et al. 1996 · [18] Sasse et al. 2025 · [19] Ramadani 2026d · [20] Ramadani 2026c. `LITERATURE.md` and D33–D44 keep the old [n] labels as internal shorthand.
+- **How:** a script converted the 92 citation groups and rebuilt the 20 entries; it checks that no "[n]" citation is left. Each narrative case was read in context afterwards (two bugs fixed before installing: a doubled year, and names followed by a comma).
+- **Open:** the heading is still the template's English "References" (Albanian: "Referencat", a template fix still open); uncited entries are removed at the end.
+
+## D46. Citation audit of chapters 1–2 (2026-12-21)
+- **What was done (the student's request):** every cited sentence in the `.docx` (91, chapters 1 and 2) was checked against its source at the cited page or slide; the APA conversion (D45) was checked for lost or changed pages (81 paged citations, identical before and after); the 13 DOIs were compared with the PDFs (all match); every in-text name has a reference entry.
+- **Result:** no citation is wrong or unsupported. Details and the verified pages are in `LITERATURE.md` ("Citation audit").
+- **Proposed fixes, not applied (waiting for the student, D17):**
+  1. write the 3 secondary citations in APA "as cited in" form (Desborough & Miller 2002 via Åström & Murray; Bauer et al. 2016 via Maxim et al.; Luo et al. 2007 via Adnan et al.);
+  2. add page or slide numbers to the 15 unpaged citations, for consistency with the rest of the paper;
+  3. drop "gjerësisht" in 1.1, or support it with Åström & Murray (2020, p. 1-20);
+  4. later: cite or remove the 4 uncited entries (Domínguez & Urrea, Sasse, Ramadani 2026c, 2026d) once chapters 2 and 3 are written.
+- **Still open from before:** Peng vol. 16, no. 4 (publisher page); Aldrich & Auret pages 79–87 vs. 79–86; the student checks the Peng quotes on the scanned images (D44); the heading "References" → "Referencat".
+
+## D47. Citation audit fixes 1–3 applied (2026-12-21)
+- **Decision (the student's request, "fix 1-3"):** 15 text edits in the `.docx`, by a script that requires each old text to occur exactly once.
+  1. **Secondary citations in APA "as cited in" form**, Albanian "si citohet në"; the originals are named in the text but not added to the reference list (not read by us):
+     - 1.1: "Sipas një ankete të Desborough dhe Miller … (Desborough & Miller, 2002, si citohet në Åström & Murray, 2020, p. 11-1)" (Åström & Murray's [DM02a], 2002, AIChE Symp. Ser. 326);
+     - 1.1: "Duke cituar një studim të Bauer et al., … (Bauer et al., 2016, si citohet në Maxim et al., 2019, p. 6)" (Maxim's ref 48, *J. Process Control* 38, 2016);
+     - 2.3: Milford Haven "(Luo et al., 2007, si citohet në Adnan et al., 2011, p. 1318)" (Adnan's ref [1]); the earlier "siç e përmendin Adnan et al." was dropped as redundant.
+  2. **Pages and slides added:** Maxim (2019, pp. 1, 6); Brásio (2014, p. 15020) and (2014, pp. 15020, 15026); Amin (2026, p. 1); Fernández Mareco & Pinto-Roa (2025, p. 1) and (2025, pp. 2, 11); Dai & Gao (2013, p. 2226); Ramadani 2026b slide 2 (twice); Ramadani 2026a slide 2 and slide 15 (twice). APA 7 uses "slide N" for slide decks.
+  3. **"zbatohet gjerësisht"** kept and supported by adding Åström & Murray (2020, p. 1-20) (">95% of all industrial control problems are solved by PID control"), next to Ramadani 2026b slide 2.
+- **Left without a page on purpose:** whole-work mentions ("studimi i Zhang dhe Gao (2020)", "Amin et al. (2026) e shqyrtojnë"), which APA allows.
+
+## D48. Audit fix 4: uncited reference entries removed (2026-12-21)
+- **Decision (the student's request, "fix 4"):** the 4 entries that no text cites were removed from the `.docx` reference list (APA lists only cited works): Domínguez & Urrea (2025), Sasse et al. (2025), Ramadani (2026c, L8), Ramadani (2026d, L5). The script first checked that none of them appears in the body. 16 entries remain.
+- **Why remove now and not later:** citing them needs text that doesn't exist yet (2.5, Metodologjia). Their exact APA entries are kept in `LITERATURE.md` to re-add when they are cited.
+- **Lecture letters:** 2026a (L4) and 2026b (L6) are unchanged. When L8/L5 are cited they sort after them and become 2026c/2026d (or 2026c alone if only one is cited). This updates D45's letter list.
+
+## D49. Second citation audit: fixes applied (2026-12-22)
+- **Decision (the student's request, "Apply the fixes to the docx and update the docs"):** a second, independent audit compared every citation in chapters 1–2 with its cited page or slide, and the reference details with Crossref. It found errors that D46 had missed; D46's "no citation is wrong or unsupported" is therefore corrected here. No invented source was found.
+- **Content fixes in the `.docx`** (wording by Claude; **the student should review the 1.3 sentences**, because they belong to the gap argument):
+  1. 2.2: detection vs. diagnosis is on Leite **p. 4**, not p. 5 (the other p. 5 citation is correct);
+  2. 1.3: Zhang & Gao also tested a **stuck pump** (60% and 30% opening, pp. 168808–168809); the fault list was incomplete;
+  3. 1.3: Zhang & Gao leave out the time from fault **detection** to control action, not from fault **onset**. The text now separates the two and says that this paper studies the longer interval, from onset to the switch;
+  4. 1.3: Dai & Gao (p. 2226) link only the **model-based** methods to the limits of threshold checking; data-based methods came later, with more collected data and computing power.
+- **Citation fixes:** Khan pp. 7–8 → pp. 8, 20 (graceful degradation); Jiang p. 163 → pp. 161, 163 (passive/active/hybrid); Jiang p. 167 moved next to the definition of residuals, since the three fault types come only from Khan p. 8; 2.1 now says that Khan et al. review industrial robots; Adnan p. 1319 added in 2.3 ("de-bouncer timer" is another name for a delay-timer, which supports our debounce); "slide N" → "Slide N" (APA 7).
+- **Reference list, from Crossref:** Aldrich & Auret 43(9), **79–86** (was 79–87); issue numbers added: Adnan 21(9), Amin 8(9), Brásio 53(39), Khan 58(11); Peng 16(4) confirmed and its DOI added (10.1109/37.526915).
+- **How:** a script that requires each old text to occur exactly the expected number of times; only `word/document.xml` changed.
+- **Not verified:** the originals behind the three secondary citations, and Jiang's details beyond its PDF.
+
+## D50. Final title: the one on the cover page (2026-12-22)
+- **Decision (the student's call):** the paper's title is the one already on the cover page of the `.docx`: *Detektimi i defekteve me mësim makinerik në mbikëqyrjen e kontrollit PID*. This replaces the title in D31; the rest of D31 still applies, as updated by D45. The `.docx` did not need a change.
+- **Consequence for the text:** the title does not name the controller switching or the comparison with a fixed PID, so the abstract and the introduction must state both clearly (1.4 already does).

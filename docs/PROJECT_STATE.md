@@ -1,7 +1,7 @@
 # Project State
 
 > Living status file. Read it at the start of every session, and update it at the end of any session that changes something.
-> Last updated: 2026-12-19
+> Last updated: 2026-12-22
 
 ## One-line purpose
 
@@ -18,8 +18,8 @@ Research questions RQ1–RQ4 are listed in `Control_Theory_Seminar_Project_Brief
 ## Deliverable
 
 - Seminar paper, **.docx, IMRaD format, written in Albanian** (code and docs in English, D14). **30% of the course grade** (syllabus, D32), and the course fails without it.
-- Title: *Kontroll tolerant ndaj defekteve me detektim të bazuar në mësim makinerik: krahasim me kontrolluesin PID fiks* (D31).
-- Template: `TKP_SKIA_Projekt_RaportiTeknik_26171024_GazmendHalili.docx` (repo root); IEEE references, no figures, tables only (D31).
+- Title: *Detektimi i defekteve me mësim makinerik në mbikëqyrjen e kontrollit PID* (D50, replaces the title in D31).
+- Template: `TKP_SKIA_Projekt_RaportiTeknik_26171024_GazmendHalili.docx` (repo root); APA 7 references (D45; was IEEE in D31), no figures, tables only (D31).
 - **Deadline: 2027-01-10, 23:59 Europe/Tirane.**
 - Presentation in week 14: the syllabus schedules "Prezantimi i punimeve nga studentët" (D32).
 - The paper is the student's own work. Claude helps with structure, clarity, checking and the code.
@@ -32,8 +32,9 @@ Status keys: `[x]` done, `[~]` in progress, `[ ]` not started.
 - [x] Find candidate papers (the student, on Google Scholar)
 - [x] Screen them and remove off-topic or weak ones (see `DECISIONS.md`, D4)
 - [x] Final set: 15 papers in `literature/`, mapped in `LITERATURE.md`
+- [x] Textbook Åström & Murray in `literature/feedback-system-second-edition.pdf`: the 2nd edition (v3.1.5, 2020), matching [4]; checked (2026-12-20, D36)
 - [ ] Optional: 1 paper on ML detection plus controller switching on a process
-- [ ] Optional: the original source of the "PID loses 60% of its performance in 6 months" claim (Maxim 2019, their ref [48])
+- [ ] Optional: the original source of the "PID loses 60% of its performance in 6 months" claim (Maxim 2019, their ref [48] = Bauer et al., "The current state of control loop performance monitoring—A survey of application in industry", *J. Process Control*, 2016)
 - [x] Course materials: syllabus, 2 textbooks and the lecture slides (1–6, 8), mapped to paper sections in `LITERATURE.md` (D32). More lectures will follow.
 
 ### G2. Simulation and code
@@ -52,19 +53,19 @@ Status keys: `[x]` done, `[~]` in progress, `[ ]` not started.
 - [x] **Step 13, paper figures and tables** (`uv run python -m ftc.paper_figures [--lang sq|en]`): 5 figures in `ftc/figures/paper/` (Albanian) and `paper_en/`, 4 tables in `ftc/results/paper_tables/` (D28). **Simulator part (G2) complete.**
 
 ### G3. Paper (.docx, IMRaD; format in D31)
-- [x] Format decided: Albanian headings, separate literature review, IEEE, no figures (D31)
-- [x] Title chosen (D31)
+- [x] Format decided: Albanian headings, separate literature review, no figures (D31); references APA 7 (D45, replaces IEEE)
+- [x] Title chosen (D50): the one on the cover page of the `.docx`
 - [ ] Read the 15 papers; take notes per paper (system, method, result, limitation). The student has only read the abstracts so far; Claude helps later.
-- [ ] Fix the template: Albanian headings, numbering (doubled "4"), remove the sample figure and table and "Lista e figurave", fill in the title. Only when the student says so (D31).
-- [~] 1 Hyrje (Introduction, D34): headings, lead-in, **1.1 and 1.2 drafted by Claude and in the `.docx`** (the student rewrites them in their own words). Still to do: 1.3, 1.4, 1.5.
-- [ ] 2 Rishikimi i literaturës (literature review)
+- [ ] Fix the template: Albanian headings, numbering (doubled "4"), remove the sample figure and table and "Lista e figurave", remove the template placeholder lines under the chapter headings. Only when the student says so (D31).
+- [~] 1 Hyrje (Introduction, D34): headings, lead-in, **1.1–1.4 drafted by Claude and in the `.docx`** (the student rewrites them in their own words). 1.5 removed (D39), so chapter 1 is fully drafted.
+- [~] 2 Rishikimi i literaturës (literature review, D40): chapter heading renamed and the six subchapter headings 2.1–2.6 in the `.docx`. **2.1–2.4 drafted by Claude and in the `.docx`** (D41–D44; the student reads the pages and rewrites them). Next: 2.5.
 - [ ] 3 Metodologjia (Methods)
 - [ ] 4 Rezultatet (Results, tables only; numbers only from `results/`)
 - [ ] 5 Diskutimi (Discussion: thesis supported or not, trade-offs, limitations)
 - [ ] 6 Përfundimi (Conclusion and future work)
 - [ ] Abstrakti (write it last)
-- [~] Referencat: IEEE list of 21 entries in the `.docx`, details checked against the PDFs (D33). **Numbers are provisional**; renumber after writing. A few details are still open (`LITERATURE.md`, "Reference check").
-- [ ] Proofread and check the table numbering; submit before the deadline
+- [~] Referencat: **APA 7** list of **16 entries** in the `.docx`, alphabetical, hanging indent (D45; was IEEE). No renumbering needed. The 4 uncited entries were removed (D48) and are kept in `LITERATURE.md` to re-add when cited: Domínguez & Urrea (2.5), Sasse (Metodologjia), Ramadani 2026c L8 and 2026d L5 (Metodologjia/Diskutimi). **Two citation audits done:** D46 (fixes in D47, D48) and a second one, D49, which found and fixed errors the first had missed. Details checked with Crossref; the open Peng and Aldrich details are settled.
+- [ ] Proofread, update the table of contents page numbers in Word (Update Field), check the table numbering; submit before the deadline
 
 ### G4. Presentation (week 14)
 - [ ] Slides. The syllabus schedules student presentations in week 14 (D32). The D28 figures can be reused here.
@@ -89,13 +90,16 @@ Fallback if behind: F2 only, configs A and C, about 30 scenarios (D20). The lite
 
 Answered on 2026-12-17: Python setup (D9), defaults (D10), small A–D gap (D11), backup bank (D12), threshold signals (D13), spec band (D10), language (D14).
 
-1. ~~Git repo~~ **Done:** the student created the repo and made 5 commits (D19). `CLAUDE.md` and `docs/` aren't committed yet.
+1. ~~Git repo~~ **Done:** the student created the repo and made 5 commits (D19). `CLAUDE.md` and `docs/` are in the repo too.
 2. ~~Grading rubric~~ **Answered:** no specific instructions; the format is the student's choice (D31). The paper is 30% of the grade (D32).
 3. ~~Slides for week 14~~ **Answered:** the syllabus schedules presentations in week 14 (D32). Still to do, after the paper.
 4. Review the draft code in `ftc/` (D18). The student committed it, so it stays; a review of the content is still open.
 5. ~~D15 and D16~~ **Approved** (D20).
 6. ~~Run length~~ **Decided** (D21).
 7. Mark PDFs as binary? Git treats `overview-of-leakage-scenarios-in-supervised-ml.pdf` as text. A `.gitattributes` file with `*.pdf binary` would fix it (optional).
+8. ~~Åström & Murray edition~~ **Settled (D36):** the 2nd edition is in `literature/`, matches [4], and the quotes were rechecked with 2nd-edition pages.
+9. ~~Citation audit fixes~~ **Applied (D47, D48, D49).** Still open: the student reviews the three reworded passages in 1.3 (D49); the APA micro-choices of D45 ("&"/"dhe", "p." vs. "f.", "[Lecture slides]" vs. "[Sllajde ligjërate]").
+10. ~~Which title is final?~~ **Decided (D50):** the one on the cover page of the `.docx`.
 
 ## Feasibility result (from the draft code; replaces the earlier "known technical risk")
 
@@ -116,11 +120,16 @@ Answered on 2026-12-17: Python setup (D9), defaults (D10), small A–D gap (D11)
    6. Abstrakti.
    - Key results (D27): reconfiguration helps on F2 (−29%); the simple alarm is as good as the AI; the AI fails outside its training range (late F1 windows). This last point matches lecture 8, slide 17 ("Siguria e ML").
 3. In parallel, the student reads the 15 papers. Claude helps with the literature review later, when asked.
-4. Chapter 1 (D34): the lead-in, 1.1 and 1.2 are in the `.docx`. **Next: 1.3 Problemi kërkimor** (plan → approval → draft → `.docx`), then 1.4 and 1.5.
-5. Still missing: a source for the SIMC tuning method (Skogestad), needed for Metodologjia. Optional: a stronger source for "PID dominates industry" (D34 uses the softer claim from L6).
+4. Chapter 1 (D34): the lead-in, 1.1 and 1.2 are in the `.docx`. 1.3 and 1.4 are in the `.docx` too (1.4: D38). 1.5 was removed (D39). **Chapter 1 is fully drafted.**
+5. Chapter 2 (D40): heading and subchapters 2.1–2.6 are in the `.docx`. 2.1–2.4 are drafted (D41–D44). **Next: 2.5 Studime të ngjashme**: Claude points to the pages in Zhang & Gao [9], Domínguez & Urrea [12], Khan [13], Fernández Mareco [6], then plan → approval → draft. The student checks the Peng quotes against the scanned page images (D44).
+   - Audit fixes applied (D47, D48, D49). **When 2.5 cites Domínguez & Urrea, re-add its entry** (text in `LITERATURE.md`); the same for Sasse and the L8/L5 lectures in Metodologjia.
+6. Still missing: a source for the SIMC tuning method (Skogestad), needed for Metodologjia. A stronger source for "PID dominates industry" is now available: Åström & Murray, p. 1-20 (">95% … solved by PID", mostly PI) and p. 11-1 (97% of regulatory controllers in process industries; see `LITERATURE.md`). Now used in 1.1 (D37).
 
 ## Session log
 
+- **2026-12-22:** Git changes grouped for the student. Second, independent citation audit of chapters 1–2 against the PDFs, the slides and Crossref; fixes applied to the `.docx` at the student's request (D49): 4 content fixes, page corrections, issue numbers, Peng DOI. Also noticed: the title in the `.docx` ("Detektimi i defekteve me mësim makinerik në mbikëqyrjen e kontrollit PID") differs from D31; the student confirmed the `.docx` title as final (D50).
+- **2026-12-21:** Title alternatives discussed (title not changed; D31 still stands, the student is considering a shorter one). Citation [8] traced to L4 slides 2 and 15. 1.4 Qëllimi, hipoteza dhe pyetjet kërkimore planned, approved with the recommended choices and written into the `.docx` (D38): goal, one general hypothesis with 3 metrics, PK1–PK4, contribution and scope. Then 1.5 drafted in chat, and removed at the student's request (D39); the 1.4 citations [7] (Jiang p. 163) and [4, p. 1-20] were verified against the PDFs; all Jiang citations in chapter 1 (1.2, 1.3, 1.4) now read [7, p. 163]; every cited passage is on p. 163. Then chapter 2 structured (D40): heading renamed to "2 Rishikimi i literaturës" and six subchapter headings written into the `.docx`. Then 2.1 planned (reading pages given), approved and written into the `.docx` (D41). Then 2.2 the same way (D42), then 2.3 (D43), then 2.4 (D44). Then, at the student's request, all citations and the reference list converted from IEEE to APA 7 by a script (D45): 92 in-text citation groups, 20 references. Then a full citation audit of the `.docx` (91 cited sentences): every claim found in its source at the cited page; the 81 page references are unchanged by the APA conversion; all 13 DOIs match the PDFs. Open findings (not fixed yet, waiting for the student): 3 secondary citations not yet in APA "as cited in" form (Desborough & Miller via Åström & Murray p. 11-1; Bauer et al. 2016 via Maxim p. 6; Luo et al. 2007 via Adnan p. 1318); 15 citations without a page or slide number; "zbatohet gjerësisht" in 1.1 goes beyond L6 slide 2; 4 uncited reference entries. Then fixes 1–3 applied at the student's request (D47), then fix 4: the 4 uncited entries removed (D48).
+- **2026-12-20:** Commits for D31–D34 made by the student. The student added Åström & Murray (`feedback-systems.pdf`); it was checked: 1st edition, not the 2nd that [4] cites (open question 8). It supports [4] and has a stronger PID claim (p. 24). Found also that "Univ. Publik" in the lecture references has no source (syllabus: "Universiteti 'Kadri Zeka'"), and that the `.bak` file already contains edits, so it isn't the untouched template. `.docx` not changed then. Later: Raol & Ayyagari removed from the `.docx` reference list and the list renumbered [1]–[20], text citations included (D35). Then the student added the 2nd edition of Åström & Murray; it matches [4], the quotes were rechecked with its pages, and the 1st edition was moved to the Trash (D36). Maxim [1] rechecked against the PDF: "vazhdueshëm" (continuous) removed from 1.1 because the paper doesn't say it, and the note on their ref [48] corrected (Bauer et al. 2016, not Ustundag & Cevikcan). Then 1.2 was verified in depth against [6], [7], [8]; fixes in the `.docx`: the design sentence now says only the pump fault switches to a backup PI and the valve fault only raises an alarm (D16, D20, `config.yaml` switch_on); an interpretation is marked ("Kjo sugjeron se"); "qëndrueshmëri" → "robustësi"; [7] added to the FDD sentence. The two near-verbatim L4 sentences (slides 2 and 15) were then rephrased by Claude, same meaning, still cited [8]. Then 1.1 and 1.2 and entries [1]–[8] were verified in depth; fixes in the `.docx`: "no. 9" removed from [3] (no source); "Univ. Publik" → "Univ." in the 4 lecture references (syllabus wording); [2] added to the linking sentence in 1.1; the uncited claim "Kontrolluesi PID zakonisht rregullohet…" rewritten as reasoning ("Për këtë arsye, një kontrollues PID…"); "Shumë prej tyre" → "Shumë nga kontrolluesit PID në industri"; "bërë ndërrimi" → "reaguar". Still open: IEEE renumbering by first citation (after writing). Then 1.3 Problemi kërkimor was planned, approved (3 paragraphs plus a closing sentence, sources only) and written into the `.docx`; every quote checked against the PDFs (Zhang & Gao pp. 168807–168810, Jiang p. 163, Adnan p. 1318, Dai & Gao p. 2226). Finally, the first paragraph of 1.1 was revised from the book: page numbers for [4], and two new sentences (97% survey, mostly PI) (D37).
 - **2026-12-19 (3):** Subchapters 1.1 and 1.2 planned, drafted and written into the `.docx`; all quotes checked against the PDFs and slides. Way of writing and chapter 1 rules recorded (D34).
 - **2026-12-19 (2):** Chapter 1 structure agreed. The 5 subchapter headings and the lead-in paragraph were written into the `.docx`. The literature was checked against the PDFs, and an IEEE list of 21 references was written into the `.docx` (D33).
 - **2026-12-19:** The student committed step 13 and the D30 code cleanup in 6 grouped commits. The report template and the course materials (syllabus, lectures 1–6 and 8) were read. Paper format and title decided (D31); course materials mapped as sources (D32).
