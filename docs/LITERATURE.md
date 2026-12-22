@@ -16,6 +16,17 @@
 | Methods: anti-windup, bumpless transfer | Peng et al. 1996 |
 | Methods: split by scenario (data leakage) | Sasse et al. 2025 |
 
+**Chapter 2 plan (D40):**
+
+| Subchapter | Papers |
+|---|---|
+| 2.1 Kontrolli tolerant ndaj defekteve | Jiang [7], Amin [3], Khan [13] |
+| 2.2 Detektimi dhe diagnostikimi i defekteve | Dai & Gao [10], Leite [11], Aldrich & Auret [14], Dorgo [16] |
+| 2.3 Alarmet e procesit dhe vonesa e detektimit | Adnan [15], Dorgo [16] |
+| 2.4 Ndërrimi i kontrolluesve | Peng [17], Åström & Murray [4] pp. 11-15, 13-27 |
+| 2.5 Studime të ngjashme | Zhang & Gao [9], Domínguez & Urrea [12], Khan [13], Fernández Mareco [6] |
+| 2.6 Përmbledhje dhe boshllëku kërkimor | synthesis |
+
 ## Papers
 
 | # | Citation | File | Use it for |
@@ -69,6 +80,10 @@ The citation details of all 15 papers were checked against their PDFs. The IEEE 
 **Used so far in the `.docx` (chapter 1):**
 - 1.1: [1] Maxim, [2] Brásio, [3] Amin, [4] Åström & Murray (general control), [5] L6.
 - 1.2: [6] Fernández Mareco (188 articles; 45.2/36.2/18.6%; "complemented classical PID"; hybrid schemes), [8] Jiang (passive/active/hybrid; active FTCS "reacts … by properly reconfiguring"; "limited amount of reaction time"), [9] L4 s.2 and s.15.
+- 2.1: [13] Khan pp. 6, 8, 18, 20 (a review of industrial robots); [7] Jiang pp. 163, 166, 167; [3] Amin pp. 2, 8, 9 (D41).
+- 2.2: [11] Leite pp. 4, 5, 6, 22, 23; [10] Dai & Gao pp. 2226, 2227, 2227–2228, 2228, 2234, 2234–2235, 2235; [14] Aldrich & Auret pp. 79, 80, 85; [16] Dorgo pp. 312, 314 (D42).
+- 2.3: [15] Adnan pp. 1318, 1318–1319, 1319, 1320, 1322; [16] Dorgo pp. 312, 321; [7] Jiang p. 171 (D43).
+- 2.4: [17] Peng pp. 48, 50, 51, 52, 56 (scanned PDF, OCR text: check quotes on the page images); [4] Åström & Murray pp. 11-15, 11-16, 13-27; [7] Jiang p. 166 (D44).
 - [4] is cited only for the general statement about control; that is safe, but check the textbook if you want a page number.
 - [7] Raol & Ayyagari is not used (unverified).
 

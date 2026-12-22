@@ -370,3 +370,49 @@ Results from `ftc/results/feasibility_summary.csv` (SIMC, 5 seeds, fault at 200 
 - **"PID is the most used" claim:** softened to "një nga metodat më të përdorura" (one of the most used methods), cited to L6 slide 2 [5]. The professor's lecture says exactly that. A stronger, quantified claim needs a new source found by the student (the textbook [4] or an industrial survey).
 - **Albanian style:** decimal comma (45,2%) in the text; the tables should match.
 - **Raol & Ayyagari [7]:** not used, because the book isn't available to check. It will be removed at renumbering unless it gets cited.
+
+## D40. Chapter 2 (Rishikimi i literaturës): structure (2026-12-21)
+- **Decision (the student approved Claude's proposal):** the chapter heading becomes "2 Rishikimi i literaturës" (was the template's English "2 Literature review"), with six subchapters:
+  - 2.1 Kontrolli tolerant ndaj defekteve: Jiang [7], Amin [3], Khan [13];
+  - 2.2 Detektimi dhe diagnostikimi i defekteve: nga pragjet te mësimi makinerik: Dai & Gao [10], Leite [11], Aldrich & Auret [14], Dorgo [16];
+  - 2.3 Alarmet e procesit dhe vonesa e detektimit: Adnan [15], Dorgo [16];
+  - 2.4 Ndërrimi i kontrolluesve: transferimi pa goditje dhe anti-windup: Peng [17], Åström & Murray [4] (pp. 11-15, 13-27);
+  - 2.5 Studime të ngjashme: FTC me inteligjencë artificiale: Zhang & Gao [9], Domínguez & Urrea [12], Khan [13], Fernández Mareco [6];
+  - 2.6 Përmbledhje dhe boshllëku kërkimor: synthesis; the full gap argument (D34), leading to PK1–PK4.
+- **Left out of chapter 2:** Sasse [18] (data leakage) goes to Metodologjia, where the split by scenario is justified. The course slides are mainly for Metodologjia and Diskutimi.
+- **Way of writing:** as in D34 (plan → approval → draft → `.docx`), but the student should read each subchapter's papers first; the literature review weighs most in the grade, and its argument should be the student's own. Claude points to the pages to read.
+- **Why:** chapter 1 already used Jiang, Fernández Mareco and Zhang & Gao for context; chapter 2 goes deeper and covers all 15 papers by theme, from FTC to detection, alarms, switching and related studies, and ends with the gap.
+
+## D41. Chapter 2.1 Kontrolli tolerant ndaj defekteve (2026-12-21)
+- **Decision (the student approved the plan):** three paragraphs, with at most one sentence per paragraph linking to this project.
+  1. Fault vs. failure, the goal of FTC, graceful degradation, faults by time (abrupt, incipient, intermittent); link: we simulate abrupt and gradual faults.
+  2. Structure of active FTC (FDD, reconfiguration mechanism, reconfigurable controller; like gain scheduling); a pool of controllers designed in advance vs. online synthesis; Khan's "alternate control law is switched" and the false-alarm warning; link: we use the pre-designed approach; Jiang's "relatively little work" integrating FDD and reconfiguration (to be reused in 2.6).
+  3. FTC in pumps (Amin): actuator loss (1 − δ) like our pump capacity factor; PID/H∞ and passive FTC for pumps; data-driven methods; FTC is integrating AI/ML; transition to 2.2.
+- **Citations, every one checked in the PDFs (PDF page → journal page):** Jiang [7] pp. 163, 166, 167 (PDF page 1 = p. 161); Khan [13] pp. 6, 7–8, 8, 18 (article pages = PDF pages); Amin [3] pp. 2, 8, 9.
+- **Kept for later:** Jiang p. 171 (critical reaction time, "buying time") for 2.3/2.6; Jiang p. 169 (industry redundancy, e.g. three smaller pumps) unused for now; Khan p. 23 (AI in FTC is "a fairly recent topic"; AI mostly used for estimation or gain tuning) for 2.5; Khan p. 27 (data-driven methods need large amounts of data) for 2.5/Diskutimi; Amin p. 12 (AI and fuzzy FTC for highly nonlinear systems) for 2.5.
+
+## D42. Chapter 2.2 Detektimi dhe diagnostikimi i defekteve (2026-12-21)
+- **Decision (the student approved the plan):** four paragraphs.
+  1. Detection vs. diagnosis (Leite); FDD aims (Dai & Gao); the limit-check history, referred back to 1.3 instead of repeated.
+  2. Dai & Gao's three categories (model-, signal-, knowledge-based); Leite's similar split with different terms ("knowledge-based" = expert rules for Leite, learned from history data for Dai & Gao), pointed out explicitly; link: threshold alarm B = limit check plus a physical rule (`detectors.py`), RF C = data-driven.
+  3. Strengths and weaknesses (Dai & Gao VI.B: knowledge-based depends on training data, "not good at detecting unknown faults"; hybrid schemes preferred); Leite: data-driven FDD spreading, RF a common classifier, barriers (black box, data quality, imbalance).
+  4. RF as voting trees (accuracy and diversity); Aldrich & Auret on Tennessee Eastman; Dorgo: trees are interpretable, yet the simple sensor alarm is still the most widespread practice, which motivates B vs. C; transition to 2.3.
+- **Aldrich & Auret p. 85, worded with care:** the paper says missed alarms are linked to "the weak extrapolation properties of random forest regression, on which the forward and reverse mappings are based". It is about RF regression in their mapping, not an RF classifier, and the sentence that "this phenomenon" refers to is ambiguous. So 2.2 says only that they attribute "a part of the missed alarms" to it and call for better generalization. The comparison with our late-F1 drop (D27) goes to Diskutimi as "consistent with", not as proof.
+- **Page mapping (PDF page → journal page):** Dai & Gao PDF 1 = p. 2226; Aldrich & Auret PDF 1 = p. 79; Dorgo PDF 1 = p. 312; Leite article pages = PDF pages.
+- **Kept for later:** Dai & Gao p. 2226 limit-checker quote stays in 1.3 only; Dorgo's nuisance/chattering alarms and time delays/deadbands (abstract, p. 312) for 2.3; Leite p. 23 integration and expertise barriers for Diskutimi.
+
+## D43. Chapter 2.3 Alarmet e procesit dhe vonesa e detektimit (2026-12-21)
+- **Decision (the student approved the plan, with yes on both choices):** three paragraphs.
+  1. Alarms and limit checking (Adnan: most common method in industry, the threshold sets false vs. missed alarms, definitions); Dorgo: arbitrary thresholds, redundant and chattering alarms, alarm floods; **(a) the Milford Haven example** (275 alarms in the 11 min before the 1994 explosion), marked as cited by Adnan (their ref [1], a secondary source).
+  2. Detection delay and the three measures (false alarms, missed alarms, delay); delay-timers, deadbands and filters add delay; on-delay/off-delay definition; Dorgo: retrospective filtering, the trade-off depends on the sector; link: our debounce (D26: N = 6 agreeing answers, 1 per second, latched) is an on-delay timer; **(b) the IID point**: Adnan's expected-delay formulas assume IID data (p. 1320), our overlapping windows are not, so the delay is measured by simulation.
+  3. Why delay matters (Jiang p. 171: guaranteed time interval with an upper bound; slower systems more tolerant; "buying time"); one marked reasoning sentence ("Pra, …") on the caution vs. delay trade-off; transition to 2.4.
+- **Page mapping:** Adnan PDF 1 = p. 1318; Dorgo PDF 1 = p. 312; Jiang PDF 1 = p. 161. Every quote checked.
+- **Not used:** Adnan's worked design example (p. 1326: threshold 0.67, n = 4, expected delay 5.04 samples); could support the Metodologjia text on choosing N.
+
+## D44. Chapter 2.4 Ndërrimi i kontrolluesve (2026-12-21)
+- **Decision (the student approved the plan, with yes on both choices):** three paragraphs.
+  1. Input limitations and substitutions (Peng p. 48); integrator windup (Åström & Murray p. 11-15); bump transfer (Peng p. 48).
+  2. Anti-windup: feed back the difference to the integral (Peng p. 50), back-calculation by Fertik & Ross (p. 51); Åström & Murray's extra feedback path and the reset gain that must not be too large because of noise (p. 11-16); bumpless transfer (Peng p. 52); gain-scheduling switches without transients (Åström & Murray p. 13-27), tied back to Jiang p. 166 in 2.1; anti-windup ≠ bumpless transfer (Peng p. 48).
+  3. Bumpless transfer does not guarantee good tracking; conditioned transfer (Peng pp. 52, 56). **(a) Said openly:** our PI uses back-calculation anti-windup (`controllers.py`, Tt = 0.5·Ti in `config.yaml`) and bumpless initialization at the switch (`simulate.py`: `backup.initialize(u_applied=u_prev, …)`), i.e. classic bumpless transfer, not conditioned transfer; so the switch is judged by time out of spec and IAE. Conditioned transfer is a candidate for "future work" in Diskutimi.
+- **(b) Peng PDF is a 1996 scan** (Acrobat Capture OCR): the student checks the quoted passages on the page images. Vol. 16, no. 4 is still unverified on the publisher page.
+- **Page mapping:** Peng PDF 1 = p. 48; Åström & Murray chapter-page numbers as printed.
