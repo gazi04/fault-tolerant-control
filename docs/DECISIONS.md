@@ -500,3 +500,60 @@ Results from `ftc/results/feasibility_summary.csv` (SIMC, 5 seeds, fault at 200 
 ## D50. Final title: the one on the cover page (2026-12-22)
 - **Decision (the student's call):** the paper's title is the one already on the cover page of the `.docx`: *Detektimi i defekteve me mësim makinerik në mbikëqyrjen e kontrollit PID*. This replaces the title in D31; the rest of D31 still applies, as updated by D45. The `.docx` did not need a change.
 - **Consequence for the text:** the title does not name the controller switching or the comparison with a fixed PID, so the abstract and the introduction must state both clearly (1.4 already does).
+
+## D51. Plan for 2.5 and a comparison table in 2.6 (2026-12-23)
+- **Decision (the student approved Claude's plan):** 2.5 has four paragraphs, about 600–700 words.
+  1. Where AI enters FTC: fault classification, post-fault gain tuning, learning the post-fault model (Khan pp. 23–25; most AI work in FTC is classification, p. 24). Our Random Forest is in the first group; the backup PI is tuned beforehand, without AI.
+  2. Zhang & Gao: the PID is **replaced** by an RL controller after a fault (pp. 168802–168803, 168807–168810). The setup is already in 1.3, so keep it short and focus on the contrast: they replace the PID, we keep it.
+  3. Domínguez & Urrea: ML diagnosis, then a fuzzy controller with PID structure is retuned (pp. 7, 12, 17, 21–26, 32). The benefit depends on the fault: average ISE 7.25 → 3.50 (multiple), 3.14 → 2.70 (sensor), 0.49 → 0.44 (actuator). The link to our F1/F2 result is saved for Diskutimi.
+  4. Wider evidence and limits: mostly simulation, no standard benchmarks (Fernández Mareco pp. 22–23, 27–28; Khan pp. 26–27). Our study is also simulation only. Bridge to 2.6.
+- **2.6 gets a comparison table:** study, process, role of AI, controller after the fault, whether the delay is measured. The full gap argument stays in 2.6 (D40).
+- **Who writes:** the student reads the pages and writes rough notes per paragraph first; Claude checks and tightens them. This differs from 2.1–2.4, which Claude drafted.
+- **Wording limits:** include the counter-evidence (Fernández Mareco p. 22: intelligent controllers beat PID, also on liquid level); do not claim data leakage in Domínguez & Urrea (the split unit is not clearly stated); write "in the studies reviewed here", not "no one has studied this".
+- **When 2.5 is written:** re-add the Domínguez & Urrea entry to the reference list (D48).
+
+## D52. Claude drafts 2.5 (2026-12-23)
+- **Decision (the student's call):** Claude writes the draft of 2.5, as for 2.1–2.4. This replaces the "Who writes" point of D51; the rest of D51 still applies.
+- **Status:** draft given in the chat, not in the `.docx`. The student reads the cited pages, rewrites the text in their own words and decides when it goes into the `.docx`.
+
+## D53. 2.5 checked and written into the `.docx` (2026-12-23)
+- **Decision (the student's go-ahead):** the 2.5 draft (D52) was checked against the PDFs, corrected and written into the `.docx`: four paragraphs, 705 words. The Domínguez & Urrea entry was re-added to the reference list (17 entries; details confirmed with Crossref).
+- **Corrections from the check:** Khan p. 27 on data needs is a secondary citation, now "Milecki & Nowak, 2023, si citohet në Khan et al., 2025, p. 27" (the original was not read and is not in the reference list); Domínguez & Urrea pp. 1, 12 for diagnosis plus reconfiguration, and p. 7 for the simulation; Zhang & Gao p. 168807 for the replaced PID; gain tuning is "i realizueshëm" (feasible) up to a point, not "ndihmon"; page-only citations written in full; ISE is the average over three axes; the fuzzy PI level controller was tested on a real plant.
+- **Interpretations without a citation:** an accurate diagnosis does not guarantee a large control improvement; computing time is not the full delay; AI can also help inside the controller. The student confirms or changes them.
+- **Known:** Khan p. 26 says that computation time is "no more a challenge", while p. 27 says that real-time AI "is still a challenge"; the text follows p. 27. The studies by Fernández Mareco's own group are part of their review (pp. 22–23).
+- **How:** a script that only adds the four paragraphs and one reference entry; only `word/document.xml` changed.
+
+## D54. 2.6 with Table 1 written into the `.docx` (2026-12-23)
+- **Decision (the student's go-ahead):** 2.6 is in the `.docx`: three paragraphs (358 words) and **Tabela 1**, which compares Zhang & Gao, Domínguez & Urrea and this paper (process, role of AI, controller after the fault, delay from onset to reaction, comparison with a threshold alarm).
+- **The gap, as argued:** in the studies reviewed here, (1) the time from fault onset to the reaction, and the time out of limits during it, are not reported; (2) neither study compares its detector with a simple threshold alarm. PK1–PK4 follow from these. The paper says openly that it proposes no new method, but evaluates a combination of known ones. This is interpretation, for the student to confirm.
+- **Wording limits:** "nuk raportohet" (not reported), based on a text search of both PDFs; no results of our own in chapter 2.
+- **Citations:** the opening reuses Jiang p. 166, Adnan p. 1318, Leite p. 6 and Dorgo p. 312, all rechecked against the PDFs. Table sources: Zhang & Gao pp. 168807–168810; Domínguez & Urrea pp. 7, 12, 17, 22–24, 30–31.
+- **Table format (use it for all later tables):** APA 7: bold number, italic title above, horizontal lines only, 10 pt text, "Shënim." below. The number is a Word SEQ field ("Tabela"), so a list of tables can be generated.
+- **Not done:** the two template lines under the chapter 2 heading are still there (the student did not ask for their removal).
+
+## D55. Demo app: after the report (2026-12-23)
+- **Decision (the student's idea; order agreed):** a short, simple simulation app to demonstrate the project, mainly for the week 14 presentation. **The report comes first**; the app is optional and starts only after the report is finished.
+- **Possible exception:** if the presentation date falls before or just after 2027-01-10, a very small version could be built once chapters 3 and 4 are drafted. The date is still to be checked by the student.
+- **Proposed scope (not planned in detail yet):** one page; choose the fault (valve or pump), its severity and the configuration (A, B, C or D); plot the level, the allowed band, and the moments of fault and switch. It only calls the existing `simulate.run`. Suggested tool: Streamlit (a new dependency, needs a go-ahead).
+- **Limit:** demonstration only. Numbers in the paper still come from `results/` (the 100 test scenarios), and nothing is retuned based on the app (D27).
+
+## D56. Third citation audit, chapters 1–2 complete (2026-12-23)
+- **What was done (the student's request):** every cited sentence in chapters 1 and 2 (about 115) was compared with its cited page or slide for source, page and meaning; 2.5 was checked the same day before it was written (D53). The 17 reference entries were compared with the in-text citations and, where they have a DOI, with Crossref.
+- **Result:** no wrong source and no wrong page. All 17 entries are cited, and every in-text source is in the list, except the four originals of secondary citations, which stay out on purpose (Bauer, Desborough & Miller, Luo, Milecki & Nowak). Crossref agrees with the entries (Peng: its record has no author field, so the authors were taken from the PDF).
+- **Eight paraphrases went slightly beyond or differed from the source. All eight are fixed in the `.docx`** (same day, under the student's goal that paraphrases must not conflict with the sources; script with exact one-time matches):
+  1. 2.6, Jiang p. 166: "little work to integrate" detection and reconfiguration is a 2005 statement, written as if current; attribute and date it.
+  2. 2.2, Aldrich & Auret p. 85: the weak extrapolation explains why the missed-alarm rate was lower in the residual space than in the feature space, not "a part of the missed alarms".
+  3. 1.3, Zhang & Gao p. 168810: "should go into effect as soon as the fault is detected" is a requirement, not an assumption ("supozojnë").
+  4. 1.3, Zhang & Gao p. 168807: the PID controls pump 1 only; pump 2 is fixed at 50%, and the new controller drives both.
+  5. 2.1, Khan p. 8: incipient faults have "very little effect on the residuals"; "në fillim" (at first) is not in the source.
+  6. 1.1, Amin p. 1: "Defekte të ngjashme" (similar to valve stiction) is not in the source.
+  7. 2.4, Peng p. 56: "a possible small jump"; "zakonisht" (usually) is not in the source.
+  8. 2.4, Åström & Murray p. 11-15: the control stays saturated "even when the error changes"; "ndryshon shenjë" (changes sign) appears only on p. 11-16.
+
+## D57. Plagiarism check of chapters 1–2 (2026-12-23)
+- **What was done (the student's request):** word overlap with all 128 course slides (same language), a list of every sentence without a citation, and a manual comparison of the cited sentences with the English source passages. **Not done:** a similarity check against the internet or other students' papers.
+- **No uncredited copying found:** every source passage used is credited to its source. Points to improve (proposed, NOT applied):
+  1. 1.1: "është një nga metodat më të përdorura në kontrollin automatik" is word for word from L6 slide 2 (10 words), cited but without quotation marks.
+  2. Source content where the citation comes only in a neighbouring sentence: 1.2 passive systems (Jiang p. 163); 2.4 first sentence (Peng p. 48) and the two sentences before "Kjo dukuri quhet…" (Åström & Murray p. 11-15).
+  3. Cited but very close translations: 1.2 active systems (Jiang p. 163); 2.1 AI in FTC (Amin p. 2), PID/H∞ and passive FTC (Amin p. 8); 2.2 model-based and knowledge-based methods (Dai & Gao pp. 2227, 2234–2235), Random Forest definition and conditions (Aldrich & Auret pp. 79–80); 2.3 Milford Haven and false/missed alarm definitions (Adnan pp. 1318–1319), delay-timers (Adnan p. 1322); 2.4 anti-windup (Åström & Murray p. 11-16).
+- **Separate issue:** Claude drafted most of chapters 1–2; the student asks the professor whether this is allowed and must be declared.
