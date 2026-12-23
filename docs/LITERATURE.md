@@ -77,7 +77,7 @@ The citation details of all 15 papers were checked against their PDFs. The refer
 **Second citation audit (2026-12-22, D49).** Every citation in chapters 1–2 compared again with its cited page, and the reference details with Crossref. It corrected errors that the first audit missed (Leite p. 4, the Zhang & Gao fault list and interval, the Dai & Gao cause, several pages and issue numbers); all are fixed in the `.docx`.
 
 **Removed from the `.docx` reference list because not yet cited (D48).** Re-add the exact entry when the text cites it (alphabetical place in brackets):
-- (after Dai & Gao) Domínguez, C., & Urrea, C. (2025). Intelligent fault-tolerant control of delta robots: A hybrid optimization approach for enhanced trajectory tracking. *Sensors, 25*(6), Article 1940. https://doi.org/10.3390/s25061940 — planned for 2.5.
+- (after Dai & Gao) Domínguez, C., & Urrea, C. (2025). Intelligent fault-tolerant control of delta robots: A hybrid optimization approach for enhanced trajectory tracking. *Sensors, 25*(6), Article 1940. https://doi.org/10.3390/s25061940 — **re-added with 2.5 (D53)**.
 - (after Ramadani 2026b) Ramadani, R. (2026c). *Machine Learning në sistemet e kontrollit* [Lecture slides]. Teoria e Kontrollës dhe praktikës, Fakulteti i Shkencave Kompjuterike, Universiteti “Kadri Zeka”, Gjilan, Kosovë. — L8, for Metodologjia/Diskutimi.
 - (after 2026c) Ramadani, R. (2026d). *Modelimi dhe simulimi i sistemeve të kontrollit* [Lecture slides]. (same publisher details) — L5, for Metodologjia.
 - (after Ramadani) Sasse, L., Nicolaisen-Sobesky, E., Dukart, J., Eickhoff, S. B., Götz, M., Hamdan, S., Komeyer, V., Kulkarni, A., Lahnakoski, J. M., Love, B. C., Raimondo, F., & Patil, K. R. (2025). Overview of leakage scenarios in supervised machine learning. *Journal of Big Data, 12*, Article 135. https://doi.org/10.1186/s40537-025-01193-8 — planned for Metodologjia.
@@ -106,6 +106,8 @@ The citation details of all 15 papers were checked against their PDFs. The refer
 - 2.2: [11] Leite pp. 4, 5, 6, 22, 23; [10] Dai & Gao pp. 2226, 2227, 2227–2228, 2228, 2234, 2234–2235, 2235; [14] Aldrich & Auret pp. 79, 80, 85; [16] Dorgo pp. 312, 314 (D42).
 - 2.3: [15] Adnan pp. 1318, 1318–1319, 1319, 1320, 1322; [16] Dorgo pp. 312, 321; [7] Jiang p. 171 (D43).
 - 2.4: [17] Peng pp. 48, 50, 51, 52, 56 (scanned PDF, OCR text: check quotes on the page images); [4] Åström & Murray pp. 11-15, 11-16, 13-27; [7] Jiang p. 166 (D44).
+- 2.5: [13] Khan pp. 24, 24–25, 27 (p. 27 data needs = secondary, Milecki & Nowak 2023); [9] Zhang & Gao pp. 168802, 168802–168803, 168807, 168809, 168810; [12] Domínguez & Urrea pp. 1, 7, 12, 17, 21, 22, 23–24, 25–26, 30–31; [6] Fernández Mareco pp. 22, 23, 28 (D53).
+- 2.6: [7] Jiang p. 166; [15] Adnan p. 1318; [11] Leite p. 6; [16] Dorgo p. 312; Tabela 1: [9] pp. 168807–168810, [12] pp. 7, 12, 17, 22–24, 30–31 (D54).
 - The Jiang citations in chapter 1 (1.2, 1.3, 1.4) use p. 163, except the passive/active/hybrid sentence in 1.2, which uses pp. 161, 163 (D49).
 - [4] is cited only for the general statement about control. Checked in the 2nd edition, Sec. 1.1, p. 1-3: "feedback allows a system to be insensitive both to external disturbances and to variations in its individual elements".
 - Raol & Ayyagari was removed from the list (D35): never cited, never checked.
