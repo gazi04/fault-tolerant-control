@@ -1,6 +1,6 @@
 # Literature Map
 
-> The 15 papers in `literature/`, plus the Åström & Murray textbook (`feedback-system-second-edition.pdf`, see "Course materials"), chosen by the student (see `DECISIONS.md`, D3–D5). Citation details were taken from the PDFs. Before final citing, confirm each one against the publisher page (DOI, pages, volume).
+> The 15 papers chosen by the student and 4 added later at their request (D59, D60) in `literature/`, plus the Åström & Murray textbook (`feedback-system-second-edition.pdf`, see "Course materials"), chosen by the student (the 15: see `DECISIONS.md`, D3–D5). Citation details were taken from the PDFs. Before final citing, confirm each one against the publisher page (DOI, pages, volume).
 > Only the abstracts and key passages have been screened so far; the student still has to read them in full.
 
 ## By paper section
@@ -15,6 +15,8 @@
 | Methods: threshold alarm, detection delay | Adnan et al. 2011, Dorgo et al. 2021 |
 | Methods: anti-windup, bumpless transfer | Peng et al. 1996 |
 | Methods: split by scenario (data leakage) | Sasse et al. 2025 |
+| Literature review 2.1 and Methods: PI tuning (SIMC) | Skogestad 2004 |
+| Methods: statistics and software | Demšar 2006, Hesterberg 2014, Pedregosa et al. 2011 |
 
 **Chapter 2 plan (D40):**
 
@@ -102,11 +104,12 @@ The citation details of all 15 papers were checked against their PDFs. The refer
 - 1.2: [6] Fernández Mareco (188 articles; 45.2/36.2/18.6%; "complemented classical PID"; hybrid schemes), [7] Jiang (passive/active/hybrid; active FTCS "reacts … by properly reconfiguring"; "limited amount of reaction time"), [8] L4 s.2 and s.15. All 1.1 and 1.2 citations and entries [1]–[8] verified against the sources on 2026-12-20 (Fernández Mareco pp. 1, 2, 11; Jiang p. 163).
 - 1.3: [7] Jiang p. 163 (limited reaction time); [9] Zhang & Gao (p. 168807 PID replaced by an RL FTC on a fault; pp. 168808–168809 pump output deviation (+12 l/min) and a leak through valve LV2, not a clog; also a stuck pump at 60% and 30% opening; p. 168810 "as soon as the fault is detected", "the transient process has been omitted": this is the time from fault **detection** to control action, not from fault onset, D49); [10] Dai & Gao p. 2226 ("limit checker"; simple threshold checking "becomes invalid as the system complexity increases"; only the model-based methods were proposed for this reason, D49); [15] Adnan p. 1318 (delay-timers: fewer false alarms, more detection delay).
 - 1.4: [7, p. 163] Jiang (active FTC), [4, p. 1-20] (many PID controllers are really PI). No other sources (D38, verified D39).
-- 2.1: [13] Khan pp. 6, 8, 18, 20 (a review of industrial robots); [7] Jiang pp. 163, 166, 167; [3] Amin pp. 2, 8, 9 (D41).
+- 2.1: [13] Khan pp. 6, 8, 18, 20 (a review of industrial robots); [7] Jiang pp. 163, 166, 167; [3] Amin pp. 2, 8, 9 (D41); Skogestad pp. 85, 91, 93, 93–94, 111 (D63).
 - 2.2: [11] Leite pp. 4, 5, 6, 22, 23; [10] Dai & Gao pp. 2226, 2227, 2227–2228, 2228, 2234, 2234–2235, 2235; [14] Aldrich & Auret pp. 79, 80, 85; [16] Dorgo pp. 312, 314 (D42).
 - 2.3: [15] Adnan pp. 1318, 1318–1319, 1319, 1320, 1322; [16] Dorgo pp. 312, 321; [7] Jiang p. 171 (D43).
 - 2.4: [17] Peng pp. 48, 50, 51, 52, 56 (scanned PDF, OCR text: check quotes on the page images); [4] Åström & Murray pp. 11-15, 11-16, 13-27; [7] Jiang p. 166 (D44).
 - 2.5: [13] Khan pp. 24, 24–25, 27 (p. 27 data needs = secondary, Milecki & Nowak 2023); [9] Zhang & Gao pp. 168802, 168802–168803, 168807, 168809, 168810; [12] Domínguez & Urrea pp. 1, 7, 12, 17, 21, 22, 23–24, 25–26, 30–31; [6] Fernández Mareco pp. 22, 23, 28 (D53).
+- 3 (D58): Åström & Murray pp. 11-7, 11-8, 11-16; Dai & Gao p. 2227; Aldrich & Auret p. 80; Adnan p. 1322; Peng p. 52; Sasse p. 8; Khan p. 20; Ramadani 2026d (L5) slides 7, 17; 2026c (L8) slide 15. Added with D64: Skogestad p. 93; Aldrich & Auret p. 82 (percentile limits); Hesterberg pp. 8–9, 49; Demšar p. 7; Pedregosa et al. (no page, software).
 - 2.6: [7] Jiang p. 166; [15] Adnan p. 1318; [11] Leite p. 6; [16] Dorgo p. 312; Tabela 1: [9] pp. 168807–168810, [12] pp. 7, 12, 17, 22–24, 30–31 (D54).
 - The Jiang citations in chapter 1 (1.2, 1.3, 1.4) use p. 163, except the passive/active/hybrid sentence in 1.2, which uses pp. 161, 163 (D49).
 - [4] is cited only for the general statement about control. Checked in the 2nd edition, Sec. 1.1, p. 1-3: "feedback allows a system to be insensitive both to external disturbances and to variations in its individual elements".
@@ -143,7 +146,11 @@ Lecture titles: L1 Hyrje · L2 Sistemet e kontrollit automatik dhe komponentët 
 
 ## Needed gap
 
-- **PI tuning method:** a citation for lambda/IMC tuning and the SIMC integral rule (Ti = min(tau, 4*lambda)), used in the draft code (D15). Not in the current 15 papers. The usual source is Skogestad's SIMC paper; the student sources it (D3).
+- **Statistics and software for 3.7 (found by Claude, D60; in the reference list since D62, cited in 3.7 since D64):**
+  - Wilcoxon signed-rank test: Demšar, J. (2006). Statistical comparisons of classifiers over multiple data sets. *Journal of Machine Learning Research, 7*, 1–30. File `statistical-comparisons-of-classifiers-over-multiple-data-sets.pdf`; the test: p. 7.
+  - Bootstrap percentile interval: Hesterberg, T. (2014). *What teachers should know about the bootstrap: Resampling in the undergraduate statistics curriculum*. arXiv. https://doi.org/10.48550/arXiv.1411.5279. File `what-teachers-should-know-about-the-bootstrap.pdf`; method: pp. 8–9, 11. Pages are those of the arXiv version (the journal version, *The American Statistician, 69*(4), 371–386, was not read). It warns that percentile intervals are too narrow in small samples (p. 9).
+  - scikit-learn: Pedregosa et al. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, 2825–2830. File `scikit-learn-machine-learning-in-python.pdf`. APA 7 lists all authors (take them from the PDF).
+- **PI tuning method:** a citation for lambda/IMC tuning and the SIMC integral rule (Ti = min(tau, 4*lambda)), used in the draft code (D15). Not in the current 15 papers. **Found (D59):** `simple-analytic-rules-for-model-reduction-and-pid-controller-tuning.pdf` (scanned images, no text layer). Rule: p. 93, eqs. (23)–(24); why Ti = tau is slow against load disturbances: p. 91. With no time delay (theta = 0) it gives exactly our Kc = tau/(K*lambda), Ti = min(tau, 4*lambda). Entry (after Sasse): Skogestad, S. (2004). Simple analytic rules for model reduction and PID controller tuning. *Modeling, Identification and Control, 25*(2), 85–120. https://doi.org/10.4173/mic.2004.2.2 — in the reference list (D62) and cited in 2.1 (D63) and 3.3 (D64). Also useful: p. 93 (a first-order model gives a PI controller), p. 94 (the closed-loop time constant can be chosen freely), p. 111 (insight into retuning when the process gain changes).
 
 ## Optional gaps (search only if a draft sentence needs it)
 
