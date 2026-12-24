@@ -557,3 +557,52 @@ Results from `ftc/results/feasibility_summary.csv` (SIMC, 5 seeds, fault at 200 
   2. Source content where the citation comes only in a neighbouring sentence: 1.2 passive systems (Jiang p. 163); 2.4 first sentence (Peng p. 48) and the two sentences before "Kjo dukuri quhet…" (Åström & Murray p. 11-15).
   3. Cited but very close translations: 1.2 active systems (Jiang p. 163); 2.1 AI in FTC (Amin p. 2), PID/H∞ and passive FTC (Amin p. 8); 2.2 model-based and knowledge-based methods (Dai & Gao pp. 2227, 2234–2235), Random Forest definition and conditions (Aldrich & Auret pp. 79–80); 2.3 Milford Haven and false/missed alarm definitions (Adnan pp. 1318–1319), delay-timers (Adnan p. 1322); 2.4 anti-windup (Åström & Murray p. 11-16).
 - **Separate issue:** Claude drafted most of chapters 1–2; the student asks the professor whether this is allowed and must be declared.
+
+## D58. Chapter 3 Metodologjia written into the `.docx` (2026-12-23)
+- **Decision (the student approved the plan and asked for it in the `.docx`):** seven subchapters: 3.1 design, 3.2 process model and faults, 3.3 PI controllers and tuning, 3.4 detectors, 3.5 decision and switching logic, 3.6 scenarios, training and validation, 3.7 metrics and statistics. Tabela 2 (configurations), 3 (parameters) and 4 (scenarios), in the D54 format. About 2,450 words, more than the planned 1,600–1,900.
+- **Equations:** four, not the three planned: level, outflow, PI law, and the tuning rule (4). The last was added because it shows that Kc depends on the pump and not on the valve, which is the reason for alarm-only on F1.
+- **Stated openly in the text:** the preliminary oracle check decided the F2-only switching (F1 4–5% worse, F2 18–97% better); the 4*lambda limit was chosen after a preliminary check; the healthy model is exact; the Random Forest was not optimized; p-values are not corrected for multiple comparisons; the model is not validated against a real process; nothing was changed after the test results.
+- **Open:** no source for lambda/SIMC tuning. 3.3 contains the yellow marker "[BURIMI DUHET SHTUAR: Skogestad, 2003]", to be replaced once the student adds the PDF.
+- **Also changed:** the chapter title is now "3 Metodologjia" (heading and table of contents), the three template lines under it were removed, and the entries for Ramadani 2026c, 2026d and Sasse were re-added (20 entries).
+- **Citations:** each cited page was read before writing. Numbers come from `ftc/config.yaml`, `python -m ftc.tuning`, `models/threshold_detector.json`, the training data and `feasibility_summary*.csv`.
+
+## D59. SIMC source found by Claude at the student's request (2026-12-23)
+- **Decision (the student's go-ahead, a one-time exception to D3):** Claude searched the web and saved one paper in `literature/`: Skogestad (2004), the reprint in *Modeling, Identification and Control, 25*(2), 85–120, of the 2003 *Journal of Process Control* article (13, 291–309).
+- **Why the reprint:** it is free on the journal's own site, and it is the version actually read, so year and page numbers must be those of the reprint. Details confirmed with Crossref.
+- **Checked:** p. 93, eqs. (23)–(24), gives the rule used in the code (with zero time delay).
+- **Second paper not saved:** Skogestad & Grimholt (2012, book chapter) covers the same rule; one source is enough.
+
+## D60. Sources for the statistics and scikit-learn (2026-12-23)
+- **Why:** a review of every uncited sentence in chapters 1–3 found one real gap, the Wilcoxon test and the bootstrap interval in 3.7. scikit-learn is optional but good practice to cite.
+- **Decision (the student's go-ahead, like D59):** Claude saved three freely available papers in `literature/`: Demšar (2006), Hesterberg (2014, arXiv) and Pedregosa et al. (2011).
+- **Not used:** Efron & Tibshirani (1986), because its site did not deliver the PDF.
+- **To mention in the paper:** Hesterberg warns that percentile intervals are too narrow in small samples. We have 35 F2 scenarios, so the intervals may be slightly narrow.
+- **Not cited in the `.docx` yet.**
+
+## D61. Paper text is approved in chat before it goes into the `.docx` (2026-12-23)
+- **Correction to D58:** the student had agreed only to a draft of the chapter 3 subchapters. Claude wrote 3.1–3.7 straight into the `.docx` without showing the text first, so **that text is not approved**.
+- **Rule (the student's instruction):** plan in chat → draft text in chat, a small part at a time → the student approves that text → only then into the `.docx`. Approving a plan is not permission to write in the `.docx`.
+- **Open:** take the chapter 3 text out of the `.docx` (recommended by Claude) or review it in place.
+
+## D62. Four new entries in the reference list, and are they needed? (2026-12-23)
+- **Decision (the student's request, only the reference list):** Demšar (2006), Hesterberg (2014), Pedregosa et al. (2011) and Skogestad (2004) added; 24 entries. Hesterberg is cited as the arXiv version, because that is the one read.
+- **Validation after reading them** (Skogestad and scikit-learn in full, Demšar and Hesterberg in the relevant parts): keep all four. Skogestad is essential (the tuning rule). Demšar is needed for the Wilcoxon test (pp. 7–8), and Hesterberg for the bootstrap interval (pp. 8–11). Pedregosa et al. is optional: it credits the software and does not explain Random Forest, so Aldrich & Auret stays the source for that.
+- **Robustness check of our F2 results** (in memory, not saved in `results/`, so not usable in the paper): with the Holm correction (Demšar pp. 12–13) every conclusion stays the same. The percentile intervals are about 5% too narrow at n = 35 (Hesterberg pp. 49–51); the expanded interval for C − A is about −79.2 to −66.6 s, so the conclusion stays the same.
+- **Where they are cited:** Demšar, Hesterberg and Pedregosa et al. only in chapter 3. They are tools, not research on the topic, so they stay out of the literature review (the student agreed).
+
+## D63. Skogestad paragraph added to 2.1 (2026-12-23)
+- **Decision (the student approved the plan and then the exact text):** one paragraph (178 words) in 2.1, between the paragraph on active FTC (Jiang) and the one on Amin et al. It explains how a backup controller can be tuned in advance.
+- **Why 2.1 and not 2.4:** 2.1 introduces the pre-designed backup controller but did not say how it is tuned, and no title or transition had to change.
+- **Checked:** pp. 85, 91, 93, 94 and 111 were compared with the draft again. Two sentences were made more exact before writing: the integral time limit applies to processes with a time constant much larger than the delay, and to input disturbances; the paper gives insight into retuning, not a full procedure.
+- **Our own reasoning, marked as such in the text:** Skogestad does not deal with faults; the link to the weaker pump (lower process gain) is ours.
+
+## D64. Chapter 3 kept, checked and corrected (2026-12-23)
+- **Decision (the student):** the chapter 3 text stays in the `.docx` (closes the open point of D61). The student approved the exact text of the five corrections below, not yet the rest of the chapter.
+- **Check:** all 13 citations were compared with the source page: source, page and content match. The main numbers match the config, the tuning output, the threshold file, the training data and the CSVs. In `experiment_runs.csv`, B, C and D have the same control metrics as A in all F1 scenarios.
+- **Not provable from the files:** "nothing was changed after the test results" rests on this log.
+- **Corrections applied:**
+  1. 3.1 (Ramadani 2026d, slide 7) and 3.6 (2026c, slide 15) reworded: they were almost word for word from the slides.
+  2. 3.3: the yellow marker replaced with (Skogestad, 2004, p. 93), plus a note that the model has no time delay.
+  3. 3.4: added that scikit-learn averages the trees' probabilities; Aldrich & Auret (p. 80) describe a simple majority vote.
+  4. 3.7: Hesterberg (pp. 8–9, 49), Demšar (p. 7) and Pedregosa et al. cited, with one sentence saying that such intervals tend to be slightly narrow in small samples (35 scenarios per fault).
+  5. 3.4: Aldrich & Auret (p. 82) cited for percentile limits; the value 99.9 is our own choice.
