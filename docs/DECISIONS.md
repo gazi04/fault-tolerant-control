@@ -687,3 +687,10 @@ Results from `ftc/results/feasibility_summary.csv` (SIMC, 5 seeds, fault at 200 
   7. Ramadani 2026d slide 9 cited for Python, NumPy and SciPy.
 - **Obligations for Results:** report ties, use p < 0.001, give recovery time without a test.
 - **Open:** `ftc/pyproject.toml` doesn't list SciPy, although `experiment.py` imports it (it is installed through scikit-learn).
+
+## D73. Template leftovers fixed and open items closed (2026-12-25)
+- **Template (applied to the `.docx` with the student's go-ahead, headings as in D31):** Abstrakti, 4 Rezultatet, 5 Diskutimi, 6 Përfundimi, Referencat, Përmbajtja and Lista e tabelave; the empty "Table of Figures" removed. The same names were changed in the table of contents.
+- **Left for the end:** the contents need Update Field in Word (3.1–3.7 and page numbers are missing). The list of tables is plain placeholder text, not a field, so Update Field won't fill it; it has to be built. The hint lines under the unwritten chapters stay until each chapter is written.
+- **D57:** the close translations stay as they are (the student's decision). The missing neighbouring citations are added to the `.docx`, wording unchanged, after the student approved the exact text: Jiang p. 163 (1.2, passive systems), Peng p. 48 (2.4, first sentence), Åström & Murray p. 11-15 (2.4, two sentences on windup). All checked against the PDFs.
+- **SciPy (D72):** added to `ftc/pyproject.toml` by the student.
+- **Docs corrected:** debounce delay (about 5 s) in `RESULTS.md` and `PROJECT_STATE.md`; the outdated "SIMC still needs a citation" note.

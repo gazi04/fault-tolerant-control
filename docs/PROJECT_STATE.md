@@ -1,7 +1,7 @@
 # Project State
 
 > Living status file. Read it at the start of every session, and update it at the end of any session that changes something.
-> Last updated: 2026-12-24
+> Last updated: 2026-12-25
 
 ## One-line purpose
 
@@ -48,7 +48,7 @@ Status keys: `[x]` done, `[~]` in progress, `[ ]` not started.
 - [x] **Step 8, features** (`features.py`, a library since its demo was removed in D30): 7 clues per 10 s window, every 1 s (D23)
 - [x] **Step 9, practice data** (`uv run python -m ftc.generate_data`): 141,840 labeled windows from 240 games (D24)
 - [x] **Step 10, the watchmen** (`uv run python -m ftc.train_detector`): threshold alarm B and Random Forest C trained and cross-validated by game (D25). **Window level: B ≈ C (99.1% vs. 99.2%).**
-- [x] **Step 11, watchmen in the loop** (`uv run python -m ftc.debounce`; the demo `loop_demo` was removed later, D30): configs B and C run in `simulate.run`; debounce N = 6 answers (6 s) chosen on practice data; swap on F2, alarm on F1 (D26)
+- [x] **Step 11, watchmen in the loop** (`uv run python -m ftc.debounce`; the demo `loop_demo` was removed later, D30): configs B and C run in `simulate.run`; debounce N = 6 answers (about 5 s, D70) chosen on practice data; swap on F2, alarm on F1 (D26)
 - [x] **Step 12, test runs** (`uv run python -m ftc.experiment`): 100 test scenarios × A/B/C/D (D27; full results in `docs/RESULTS.md`). F2: C −29% time out of spec vs. A, **B ≈ C** (no significant difference); 0 false swaps
 - [x] **Step 13, paper figures and tables** (`uv run python -m ftc.paper_figures [--lang sq|en]`): 5 figures in `ftc/figures/paper/` (Albanian) and `paper_en/`, 4 tables in `ftc/results/paper_tables/` (D28). **Simulator part (G2) complete.**
 
@@ -56,7 +56,7 @@ Status keys: `[x]` done, `[~]` in progress, `[ ]` not started.
 - [x] Format decided: Albanian headings, separate literature review, no figures (D31); references APA 7 (D45, replaces IEEE)
 - [x] Title chosen (D50): the one on the cover page of the `.docx`
 - [ ] Read the 15 papers; take notes per paper (system, method, result, limitation). The student has only read the abstracts so far; Claude helps later.
-- [ ] Fix the template: Albanian headings, numbering (doubled "4"), remove the sample figure and table and "Lista e figurave", remove the template placeholder lines under the chapter headings. Only when the student says so (D31).
+- [~] Fix the template (D31, D73): Albanian headings, numbering 4–6 and removal of the figure list are done. Left: the hint lines under the unwritten chapters (replaced as each is written), and the list of tables (plain text, must be built at the end).
 - [~] 1 Hyrje (Introduction, D34): headings, lead-in, **1.1–1.4 drafted by Claude and in the `.docx`** (the student rewrites them in their own words). 1.5 removed (D39), so chapter 1 is fully drafted.
 - [~] 2 Rishikimi i literaturës (literature review, D40): chapter heading renamed and the six subchapter headings 2.1–2.6 in the `.docx`. **2.1–2.6 drafted by Claude and in the `.docx`** (D41–D44, D53, D54; the student reads the pages and rewrites them). Chapter 2 is fully drafted, with a Skogestad paragraph on tuning added to 2.1 (D63); the two template lines under its heading are replaced with an approved opening paragraph (D65). Open: "inteligjenca artificiale" and "mësimi makinerik" are used but not defined.
 - [x] 3 Metodologjia (Methods): opening paragraph and 3.1–3.7 in the `.docx`, each reviewed (citations against the sources, numbers against the code and CSVs), revised and approved by the student (D58, D61, D64–D72).
@@ -90,8 +90,6 @@ Fallback if behind: F2 only, configs A and C, about 30 scenarios (D20). The lite
 
 ## Open questions (waiting for the student)
 
-- **SciPy** is imported by `experiment.py` but not listed in `ftc/pyproject.toml`: add it? (D72)
-- **Reword the close passages listed in D57?** Not applied yet.
 - **Does the professor allow AI-drafted text, and must it be declared?** (D57)
 - **Exact date of the week 14 presentation?** It decides whether a very small demo is needed before the report is finished (D55).
 
@@ -112,7 +110,7 @@ Answered on 2026-12-17: Python setup (D9), defaults (D10), small A–D gap (D11)
 
 **In simple words:** when the pump gets weaker, the controller must push harder, and the backup controller does exactly that, so swapping helps a lot. When the valve clogs, the normal controller already copes, so swapping changes almost nothing (it is even slightly worse).
 
-**Technical:** the predicted risk was confirmed and quantified (D16). Kc = A/(k_p*lambda) does not depend on the valve coefficient, so a backup PID for a clogged valve can't help: the oracle switch is 4–5% worse than the fixed PI. A weaker pump (F2) lowers the loop gain, and the retuned backup cuts time out of spec by 18–97%. Pure IMC tuning (Ti = tau) made the F1 backup much worse; the SIMC integral rule fixes that (D15). The SIMC/IMC tuning method still needs a citation (not in `literature/`). (The feasibility figures were removed in D30; the numbers are in `ftc/results/feasibility_summary.csv`.)
+**Technical:** the predicted risk was confirmed and quantified (D16). Kc = A/(k_p*lambda) does not depend on the valve coefficient, so a backup PID for a clogged valve can't help: the oracle switch is 4–5% worse than the fixed PI. A weaker pump (F2) lowers the loop gain, and the retuned backup cuts time out of spec by 18–97%. Pure IMC tuning (Ti = tau) made the F1 backup much worse; the SIMC integral rule fixes that (D15). The SIMC tuning method is cited from Skogestad (2004) (D59, D63, D64). (The feasibility figures were removed in D30; the numbers are in `ftc/results/feasibility_summary.csv`.)
 
 ## Next action
 
@@ -130,10 +128,11 @@ Answered on 2026-12-17: Python setup (D9), defaults (D10), small A–D gap (D11)
 4. Chapter 1 (D34): the lead-in, 1.1 and 1.2 are in the `.docx`. 1.3 and 1.4 are in the `.docx` too (1.4: D38). 1.5 was removed (D39). **Chapter 1 is fully drafted.**
 5. Chapter 2 (D40): heading and subchapters 2.1–2.6 are in the `.docx`. 2.1–2.6 are drafted (D41–D44, D53, D54), so **chapter 2 is fully drafted**; the student reads the cited pages and rewrites the text. Chapter 3 is approved (D72). **Next:** 4 Rezultatet (plan first, with an opening paragraph (D65); numbers only from `ftc/results/`; obligations in D72). The student checks the Peng quotes against the scanned page images (D44).
    - Audit fixes applied (D47, D48, D49). Domínguez & Urrea re-added (D53). Sasse and the L8/L5 lectures re-added (D58).
-6. SIMC source found and saved (Skogestad, 2004 reprint, D59), in the reference list (D62) and cited in 2.1 (D63). The marker in 3.3 is replaced, and Demšar, Hesterberg and Pedregosa et al. are cited in 3.7 (D64). **Proposed, not applied:** the missing neighbouring citations in 1.2 and 2.4 (D57). A stronger source for "PID dominates industry" is now available: Åström & Murray, p. 1-20 (">95% … solved by PID", mostly PI) and p. 11-1 (97% of regulatory controllers in process industries; see `LITERATURE.md`). Now used in 1.1 (D37).
+6. SIMC source found and saved (Skogestad, 2004 reprint, D59), in the reference list (D62) and cited in 2.1 (D63). The marker in 3.3 is replaced, and Demšar, Hesterberg and Pedregosa et al. are cited in 3.7 (D64). The missing neighbouring citations in 1.2 and 2.4 are added (D57, D73). A stronger source for "PID dominates industry" is now available: Åström & Murray, p. 1-20 (">95% … solved by PID", mostly PI) and p. 11-1 (97% of regulatory controllers in process industries; see `LITERATURE.md`). Now used in 1.1 (D37).
 
 ## Session log
 
+- **2026-12-25:** Chapter 2–3 changes committed by the student. Project status reviewed; template headings and numbering fixed in the `.docx`, four neighbouring citations added to 1.2 and 2.4, stale notes in the docs corrected, SciPy added by the student (D73).
 - **2026-12-24:** Git changes grouped and staged, and committed by the student; `*.bak` added to a new `.gitignore`. Opening paragraphs for chapters 2 and 3 drafted, approved and written into the `.docx`; new rule that every chapter has one (D65). 3.1–3.7 reviewed and revised, chapter 3 approved (D66–D72).
 - **2026-12-23 (2):** The student committed the chapter 2 work in two commits. Chapter 3 plan approved; 3.1–3.7 written into the `.docx` with three tables, four equations and three re-added references (D58). Then, at the student's request, the SIMC paper was found and saved in `literature/` (D59). Uncited sentences of chapters 1–3 reviewed; the only real gap was the statistics in 3.7, and three more papers were saved (D60). The four new entries were added to the reference list, and the papers were read and validated (D62). The student objected that chapter 3 had gone into the `.docx` without a reviewed draft; new rule (D61). A paragraph on tuning (Skogestad) was planned, drafted, checked, approved and added to 2.1 (D63). The student kept the chapter 3 text; its citations and numbers were checked and five approved corrections written into the `.docx` (D64).
 - **2026-12-23:** Report status reviewed. Reading list and four-paragraph plan for 2.5 prepared from the PDFs and approved, with a comparison table for 2.6; (D51). Then, at the student's request, Claude drafted 2.5 (D52), checked its citations against the PDFs, and wrote it into the `.docx` with the Domínguez & Urrea entry (D53). Then 2.6 with Tabela 1 the same way (D54). Agreed: a small demo app, but only after the report (D55). Third citation audit of chapters 1–2 (D56): sources and pages correct, eight paraphrase fixes applied to the `.docx`. Plagiarism check of chapters 1–2 (D57): no uncredited copying found; close translations to reword.
