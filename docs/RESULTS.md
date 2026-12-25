@@ -91,7 +91,7 @@ On fault-free scenarios, B − A and C − A are exactly 0 (no false switches).
 | Delay F2 gradual, median / max [s] | 19.6 / 27.3 | 18.8 / 26.3 | 0 |
 
 - The scenario-level confusion matrix is perfect for B, C and D (30/35/35 on the diagonal).
-- Delay = from fault onset to the confirmed decision. It includes the 6 s debounce and the 10 s feature window.
+- Delay = from fault onset to the confirmed decision. It includes the debounce (6 decisions, one per second, so about 5 s from the first to the sixth; D70) and the time until the 10 s feature window holds enough data from after the onset.
 
 ### 3.2 Window level on the test set (`experiment_window_metrics.csv`; compare with step 10 cross-validation, D25)
 
