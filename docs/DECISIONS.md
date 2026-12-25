@@ -75,7 +75,7 @@ Removed papers went to the system Trash (`gio trash`), so they can be restored.
 
 ## D15. PI tuning: lambda tuning with the SIMC integral rule (2026-12-17). **APPROVED by the student (D20)**
 - **Decision:** Kc = tau/(K*lambda), Ti = min(tau, 4*lambda), lambda = 30 s (`controller.ti_rule: simc` in `ftc/config.yaml`). Nominal: Kc = 2.38, Ti = 114 s. Backup F1: Kc = 2.38, Ti = 120 s. Backup F2: Kc = 3.66, Ti = 114 s.
-- **Why:** with pure IMC (Ti = tau), the F1 backup gets Ti = 208 s. That weakens the integral action and makes the oracle (D) **worse** than the fixed PI: 63–74% more time out of spec (`results/feasibility_summary_imc.csv`). Rejecting a slow process's load disturbance this way is a known weakness of IMC; the SIMC cap avoids it.
+- **Why:** with pure IMC (Ti = tau), the F1 backup gets Ti = 208 s. That weakens the integral action and makes the oracle (D) **worse** than the fixed PI: 40–74% more time out of spec (`results/feasibility_summary_imc.csv`; corrected on 2026-12-24, this entry said 63–74%). Rejecting a slow process's load disturbance this way is a known weakness of IMC; the SIMC cap avoids it.
 - **Citation needed:** the student must source a citation for lambda/IMC tuning and the SIMC rule (Skogestad's SIMC paper is the usual one). It is not in `literature/` yet.
 
 ## D16. Fault roles after the feasibility check (2026-12-17). **APPROVED by the student (D20)**
@@ -606,3 +606,84 @@ Results from `ftc/results/feasibility_summary.csv` (SIMC, 5 seeds, fault at 200 
   3. 3.4: added that scikit-learn averages the trees' probabilities; Aldrich & Auret (p. 80) describe a simple majority vote.
   4. 3.7: Hesterberg (pp. 8–9, 49), Demšar (p. 7) and Pedregosa et al. cited, with one sentence saying that such intervals tend to be slightly narrow in small samples (35 scenarios per fault).
   5. 3.4: Aldrich & Auret (p. 82) cited for percentile limits; the value 99.9 is our own choice.
+
+## D65. Every chapter has an opening paragraph; the one for chapter 3 is written (2026-12-24)
+- **Rule (the student's instruction):** no chapter goes without an opening paragraph between its heading and its first subchapter.
+- **Applied:** chapter 3 went straight from the heading to 3.1. The student approved the exact text in chat, and it was then written into the `.docx`, in the style of the chapter 1 opening. It only outlines 3.1–3.7, so it has no citations.
+- **Chapter 2, same day:** the two template lines under its heading were replaced with an opening paragraph whose exact text the student approved.
+- **Open:** the openings for Results, Discussion and Conclusion are drafted together with those chapters. "Inteligjenca artificiale" and "mësimi makinerik" are used in chapters 1–2 without a definition.
+
+## D66. Subchapter 3.1 reviewed and revised (2026-12-24)
+- **Review:** the only citation (Ramadani, 2026d, Slide 7) has the right source and slide; one phrase was looser than the slide ("nuk ka një pajisje reale") and is now corrected. The design claims match the code.
+- **Changes (the student approved the exact text, then written into the `.docx`):** two paragraphs replaced, Tabela 2 unchanged.
+  1. Differences come only from the configuration (30 test scenarios have no fault).
+  2. PK4: what goes beyond training is the time after the fault (about 800 s against 500 s), not the fault types or sizes.
+  3. Advantages of simulation stated separately; no risk to equipment and exact repetition are our own reasoning.
+  4. PK1 compares A with and without faults; PK3 is visible only for F2; C–D shows the cost of delay and detector errors.
+  5. Size of the experiment: 100 scenarios x 4 configurations = 400 simulations.
+- **To remember for Results/Discussion:** the effect long after the fault was noticed in the test results, so report it as an observation, not as a prediction.
+
+## D67. Subchapter 3.2 reviewed and revised (2026-12-24)
+- **Review:** 3.2 had no citations. The equations match `plant.py`, and Tabela 3 matches `config.yaml` and the tuning output.
+- **Changes (the student approved the exact text, then written into the `.docx`):** three paragraphs and the note under Tabela 3; equations and table values unchanged.
+  1. Citations added: Åström & Murray (2020, p. 5-35, Exercise 5.2) for the basic tank model, and Amin et al. (2026, p. 8) for the pump fault as a multiplying factor. u, c_v and γ are named as our additions to the model.
+  2. Torricelli's law gives the outlet velocity; equation (2) is based on it.
+  3. The controller reacts to both faults; what differs is how far the level goes and how long the return takes.
+  4. Physical limit: at γ = 0.5 holding the level needs about 100% pump command.
+  5. Inflow named, initial state stated, F1 called a partial clog, fault ranges stated as our choice.
+  6. The table note points to 3.3 for λ and the PI controllers.
+- **Not cited:** Runge–Kutta (standard method, no source in `literature/`).
+
+## D68. Subchapter 3.3 reviewed and revised (2026-12-24)
+- **Review:** the 4 citations have the right source, page and content; equations and values match the code. The method name was loose, and several steps were missing.
+- **Changes (the student approved the exact text, then written into the `.docx`):** four paragraphs; equations (3) and (4) unchanged.
+  1. Kc and Ti are both attributed to SIMC (Skogestad, 2004, p. 93), no longer split into "lambda" and "SIMC".
+  2. λ defined (Skogestad's τc); 30 s is our choice, about a quarter of the process time constant.
+  3. The 4λ limit: reason cited (Skogestad p. 91), used only in the preliminary check of a valve backup, no effect on the two final controllers (120 s > 114 s).
+  4. The integral starts at the holding command, about 0.50.
+  5. Why Kc does not depend on the valve: a clog raises K and τ by the same factor.
+  6. Added: K ≈ 1.60 m, τ ≈ 114 s, anti-windup time constant of half Ti, and Skogestad p. 93 for PI from a first-order model.
+- **Also corrected:** the percentage in D15 (see the note there).
+
+## D69. Subchapter 3.4 reviewed and revised (2026-12-24)
+- **Review:** the 3 citations have the right source, page and content; all numbers match the code.
+- **Changes (the student approved the exact text, then written into the `.docx`):** four paragraphs.
+  1. Limit of the B–C comparison stated: B uses 2 features, C uses 7 including the model residual, so a better C can't be credited to machine learning alone.
+  2. The healthy model is not corrected with measurements, so the residual doesn't return to zero after a fault.
+  3. The Random Forest learns from labelled windows (labelling in 3.6).
+  4. The 99.9 percentile is our choice: about 1 in 1,000 healthy windows exceeds each threshold (checked on the training windows: 0.10% each).
+  5. "Dritare" defined; the first decision comes after 10 s.
+  6. Pedregosa et al. (2011) cited for the library only; it does not cover Random Forest, so it does not support the averaging sentence.
+- **To remember for the Discussion:** point 1 limits what can be concluded for PK2.
+
+## D70. Subchapter 3.5 reviewed and revised (2026-12-24)
+- **Review:** both citations (Adnan p. 1322, Peng p. 52) have the right source, page and content; the numbers match `debounce_choice.csv` and `feasibility_summary.csv`.
+- **Changes (the student approved the exact text, then written into the `.docx`):** paragraph 1 revised, paragraph 2 (pump switch) unchanged, paragraph 3 revised and split in two.
+  1. Six decisions, one per second, add about 5 s of delay (not 6 s).
+  2. How N was chosen: 1–15 tried, answers from models that had not seen the scenario; no guarantee for new scenarios.
+  3. Size of the preliminary check: 3 fault sizes, sudden and gradual, 5 noise repetitions; used only for the design.
+  4. F2 improvement split up: 97% only for the mildest gradual fault, 18–65% for the other five cases.
+  5. Why switching hurts for F1: Kc stays the same, Ti rises from 114 s to 120 s.
+  6. Any other answer resets the counter; a valve alarm doesn't block a later pump switch.
+
+## D71. Subchapter 3.6 reviewed and revised (2026-12-24)
+- **Review:** Sasse p. 8 is correct; Ramadani 2026c slide 15 was worded too strongly ("vetëm"). Tabela 4 and the window counts match the data. In git, `config.yaml` and `models/` are unchanged since the commit that added the test results (2723ab4); git can't show what happened before it.
+- **Changes (the student approved the exact text, then written into the `.docx`):** three paragraphs became four; Tabela 4 unchanged.
+  1. Slide 15 paraphrased to its real meaning. Independent data: met. Different conditions: only partly met (new, longer scenarios, but the same fault types and ranges), so the results don't cover other faults.
+  2. Cross-validation was used to evaluate the detectors and choose N; the final Random Forest and thresholds use all 240 training scenarios.
+  3. Labelling effect stated: under 5% of the first-10-s windows of gradual faults are recognized in cross-validation (1.5–4.3% in `detector_cv_recall_by_time.csv`).
+  4. Why "no fault" is the largest class, and why the test has 30 fault-free scenarios.
+  5. Uniform distribution, and the 9 of 10 seconds shared by neighbouring windows.
+
+## D72. Subchapter 3.7 reviewed and revised; chapter 3 fully approved (2026-12-24)
+- **Review:** all 7 citations have the right source, page and content.
+- **Changes (the student approved the exact text, then written into the `.docx`):** paragraph 1 unchanged, the other three revised, the statistics paragraph split in two.
+  1. Tests cover only time out of spec and IAE. Recovery time (part of the hypothesis) and maximum deviation are descriptive, without a test (the student's choice).
+  2. The five F2 pairs are listed (C–A, B–A, C–B, D–C, D–B): 10 tests, not corrected.
+  3. Significance level 0.05 (not written down before the test; it matches the 95% intervals). Small values are reported as p < 0.001, because SciPy mixed exact and approximate calculations.
+  4. Ties are left out by SciPy, so their number is reported separately (C–B, time out of spec: 17 of 35).
+  5. Percentile bootstrap named; Demšar p. 8 cited (no normality needed).
+  6. "Missed" fault defined; window-level scores come from the configuration A test runs.
+  7. Ramadani 2026d slide 9 cited for Python, NumPy and SciPy.
+- **Obligations for Results:** report ties, use p < 0.001, give recovery time without a test.
+- **Open:** `ftc/pyproject.toml` doesn't list SciPy, although `experiment.py` imports it (it is installed through scikit-learn).
